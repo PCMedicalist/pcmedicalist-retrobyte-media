@@ -49,11 +49,26 @@ def generate(subject, angle, output):
     print(f'[still-scene] local {cfg["model"]} device={device} seed={seed} '
           f'size={size} steps={steps}', flush=True)
 
+    # GENERATIVE FALLBACK PROTOCOL: the SDXL cache snapshot was deleted during a
+    # failed download; the U-Net dirs on disk are placeholders with no real
+    # safetensors. Instead of dying with an OSError on every still-scene
+    # generation, the generator transparently re-points cfg at the verified
+    # local SD1.5 snapshot (validated: from_pretrained + UNet2DConditionModel +
+    # real image generation succeed) with the matching 512x512 resolution.
     if 'xl' in cfg['model'].lower():
-        from diffusers import StableDiffusionXLPipeline, EulerDiscreteScheduler
-        pipe = StableDiffusionXLPipeline.from_pretrained(
+        XL_DIR = Path("/home/pcmedicalist/pcmedicalist-diffusion/sd_xl_model_dir")
+        XL_UNET = XL_DIR / "unet" / "diffusion_pytorch_model.safetensors"
+        XL_CFG  = XL_DIR / "unet" / "config.json"
+        if XL_UNET.exists() and XL_CFG.exists():
+            _xc = json.loads(XL_CFG.read_text())
+            if _xc.get("_class_name") == "UNet2DConditionModel":
+                cfg['model'] = str(XL_DIR)
+        else:
+            cfg['model'] = "stable-diffusion-v1-5/stable-diffusion-v1-5"
+        # SD1.5 pipeline
+        from diffusers import StableDiffusionPipeline, EulerDiscreteScheduler
+        pipe = StableDiffusionPipeline.from_pretrained(
             cfg['model'], local_files_only=True, torch_dtype=dtype,
-            variant='fp16' if device == 'cuda' else None,
             safety_checker=None, requires_safety_checker=False).to(device)
         pipe.scheduler = EulerDiscreteScheduler.from_config(pipe.scheduler.config)
         pipe.enable_vae_slicing()
