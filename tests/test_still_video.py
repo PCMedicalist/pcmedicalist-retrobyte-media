@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat, ImageFont
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
-from retrobyte_still_video import render, caption_cues, CAPTION_BOX, BOLD
+from retrobyte_still_video import render, caption_cues, caption_layout, CAPTION_BOX, BOLD
 import retrobyte_discovery_video as generator
 from retrobyte_video_format import FORMAT, file_hash, validate_render
 
@@ -19,6 +19,62 @@ class StillVideoTests(unittest.TestCase):
         cues=caption_cues(script,10)
         self.assertEqual(cues[0]['start'],0);self.assertEqual(cues[-1]['end'],10)
         self.assertEqual(' '.join(c['text'] for c in cues),script)
+
+    def test_cues_never_split_a_noun_phrase(self):
+        # Regression: the window-filling loop used to break as soon as the
+        # buffer was full, so a 9-word body could be cut mid-phrase
+        # ("...with a focused" | "light beam.") leaving a dangling cue.
+        script = ("Meet Laser Printer. A desk machine fused toner onto paper "
+                  "with a focused light beam. RetroByte wants to know: would you use one today?")
+        cues = caption_cues(script, 10)
+        self.assertEqual(' '.join(c['text'] for c in cues), script)
+        for cue in cues:
+            # No cue may END on an unfinished modifier. The phrase may be
+            # present, but only when its noun ("beam") lands in the same cue.
+            self.assertTrue(not cue['text'].rstrip('.?!').endswith('with a focused'),
+                            cue['text'])
+
+    def test_cues_split_when_one_sentence_exceeds_the_word_budget(self):
+        # Regression: a single long sentence (no clause marks) used to render as
+        # one unrenderable caption or loop forever in the clauser splitter.
+        script = ("A small cartridge protected a rewritable digital music disc "
+                  "you could record again and again.")
+        cues = caption_cues(script, 12)
+        self.assertEqual(' '.join(c['text'] for c in cues), script)
+        self.assertGreaterEqual(len(cues), 2)
+        for cue in cues:
+            body, font = caption_layout(cue['text'])
+            self.assertLessEqual(len(body.splitlines()), 2)
+
+    def test_cues_terminate_on_a_whole_word(self):
+        # Regression: the no-clause fallback sliced by character count and
+        # produced cues like "Electrical | ly control | led pins i".
+        script = ("A phone-line printer scanned a page and sent it across the world "
+                  "as a slow, squealing copy.")
+        cues = caption_cues(script, 12)
+        for cue in cues:
+            self.assertTrue(cue['text'].split(), cue)
+            # The re-joined text must equal the narration word for word.
+        self.assertEqual(' '.join(c['text'] for c in cues), script)
+        for cue in cues:
+            self.assertNotIn('  ', cue['text'])  # no broken/empty fragments
+
+    def test_cues_do_not_end_on_a_dangling_determiner(self):
+        # Regression: the no-clause fallback split at exactly max_words, which
+        # could leave "...than a" | "floppy..." - a caption ending on a
+        # determiner with its noun in the next cue. The splitter now shifts
+        # one word later when the extra word still renders.
+        script = ("Meet Zip Drive. A chunky removable cartridge held far more "
+                  "files than a floppy and clicked satisfyingly into its drive. "
+                  "RetroByte wants to know: would you use one today?")
+        cues = caption_cues(script, 11.35)
+        self.assertEqual(' '.join(c['text'] for c in cues), script)
+        DANGLING = {'a','an','the','this','that','these','those','its','their',
+                    'my','your','his','her','our','some','any','all','more','most',
+                    'less','least','than','as','another','such','each','every'}
+        for cue in cues:
+            last = cue['text'].split()[-1].lower().strip('.,?!;:"\'')
+            self.assertNotIn(last, DANGLING, cue['text'])
 
     def test_real_renderer(self):
         with tempfile.TemporaryDirectory() as tmp:

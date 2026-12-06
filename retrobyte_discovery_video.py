@@ -222,6 +222,11 @@ SUBJECT_ALIASES = {
     "the crt screen burn-in": "the cathode ray tube",
     "the keyboard keycap": "the beige computer keyboard",
     "the dip switch": "the dip switch",                        # Commons file added 2026-11-24
+    # The catalog titles the topic "The AlphaSmart KeyBooster" but the verified
+    # cached subject is the AlphaSmart 2000 portable word processor; the token
+    # fallback cannot match "keybooster" to "booster", so the topic silently
+    # rendered environment_only. Pin it so it resolves.
+    "the alphasmart keybooster": "the alphasmart booster",
 }
 
 

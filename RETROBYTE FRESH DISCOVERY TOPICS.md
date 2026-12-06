@@ -225,3 +225,36 @@ Angle: A single square cap could be pried off and swapped when the letter on top
 
 ## 74 — The DIP Switch
 Angle: A row of tiny switches on a circuit board set hardware options before software could do it for you.
+
+## 75 — The TRS-80 Model I
+Angle: A beige desktop kit that let a household run programs and type on a separate monitor.
+
+## 76 — The Commodore 64 Keyboard
+Angle: A full-travel keyboard from the best-selling home computer of all time.
+
+## 77 — The Atari 2600 Joystick
+Angle: A chunky trigger controller let players fight, race, and blast in the living room.
+
+## 78 — The IBM PC-5150 Tracker
+Angle: A beige desktop that could run spreadsheets and type documents beside a monitor.
+
+## 79 — The Seiko Quizzler
+Angle: A calculator wristwatch that could store data and solve simple sums.
+
+## 80 — The Casio Databank Watch
+Angle: A timepiece that remembered phone numbers and could beep when time matched.
+
+## 81 — The Handheld Bar Code Scanner
+Angle: A pen-shaped reader swept across a stripe and beeped the item price.
+
+## 82 — The Laser Printer
+Angle: A desk machine fused toner onto paper with a focused light beam.
+
+## 83 — The 5.25-Inch Floppy Disk
+Angle: A flexible square shell carried data that fit on a pocket clipboard.
+
+## 84 — The 3.5-Inch Floppy Disk
+Angle: A rigid square slug held more files than its thicker cousin.
+
+## 85 — The AlphaSmart KeyBooster
+Angle: A slim portable keyboard docked on a laptop to speed up typing anywhere.

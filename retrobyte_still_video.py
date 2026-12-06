@@ -94,22 +94,150 @@ def caption_cues(script,duration):
     if not words or duration <= 0:
         raise ValueError('Complete narration is required for burned captions')
     limit=FORMAT['captions']['max_words_per_cue']
-    groups=[];current=[];last_break=-1
+    # 2026-12-06 correlation fix: a cue may not end inside a noun phrase, so a
+    # window that only "fits" by cutting mid-phrase is pushed to the next
+    # punctuation mark. A full stop is the preferred boundary; otherwise the
+    # break moves back to the nearest clause mark (comma/semicolon/colon) so
+    # the caption reads as a complete thought instead of "…with a focused".
+    CLAUSE_RE = re.compile(r'[,;:]')
+    SENTENCE_CAP = 2 * limit
+    # 2026-12-06 correlation fix: a single sentence may exceed the word budget
+    # (some catalog facts are one long sentence). When it does, split the
+    # sentence at its nearest clause mark so no caption is left unrenderable.
+    def _clause_split(text: str, max_words: int) -> list[str]:
+        """Split one sentence into <=max_words chunks at clause marks."""
+        if max_words < 1:
+            return [text]
+        # 2026-12-06 correlation fix: never end a chunk on a dangling
+        # determiner/pronoun ("...than a" | "floppy..."). If the word at the
+        # split point is one of these, try shifting the split one word later
+        # when the longer chunk still renders within the caption band.
+        DANGLING = {'a','an','the','this','that','these','those','its','their',
+                    'my','your','his','her','our','some','any','all','more','most',
+                    'less','least','than','as','another','such','each','every'}
+        chunks = [text]
+        out = []
+        # A single in-flight chunk: the stack can only grow if a piece is
+        # re-added unchanged, so guard against that explicitly.
+        guard = 0
+        while chunks and guard < 200:
+            guard += 1
+            chunk = chunks.pop(0)
+            if len(chunk.split()) <= max_words:
+                out.append(chunk)
+                continue
+            # nearest clause mark inside the chunk, at or past max_words
+            best = -1
+            for m in CLAUSE_RE.finditer(chunk):
+                if len(chunk[:m.end()].split()) >= max_words:
+                    best = m.end()
+            if best > 0 and chunk[:best].strip():
+                chunks.insert(0, chunk[best:].strip())
+                chunks.insert(0, chunk[:best].strip())
+                continue
+            # No clause mark: split at a whole-word boundary inside the budget.
+            # Avoid leaving a dangling determiner at the end of the first chunk.
+            pieces = chunk.split()
+            cut = max_words
+            if cut < len(pieces) and pieces[cut - 1].lower().strip('.,?!;:"\'') in DANGLING:
+                # Try one word further if it still renders and the rest is non-empty
+                alt_cut = cut + 1
+                if alt_cut < len(pieces):
+                    alt_left = ' '.join(pieces[:alt_cut])
+                    alt_right = ' '.join(pieces[alt_cut:])
+                    try:
+                        from retrobyte_video_format import caption_layout as _cl
+                        _cl(alt_left)
+                        _cl(alt_right)
+                        cut = alt_cut
+                    except Exception:
+                        pass
+            out.append(' '.join(pieces[:cut]))
+            rest = ' '.join(pieces[cut:])
+            if rest:
+                chunks.insert(0, rest)
+        return [c for c in out if c]
+
+    groups=[];current=[];last_break=-1;last_clause=-1
     for i,word in enumerate(words):
         current.append(word)
-        if re.search(r'[.!?,;:]$',word):
-            last_break=len(current)
-        if len(current)>=limit:
-            if last_break>0:
-                # break at the punctuation inside this window
-                groups.append(' '.join(current[:last_break]))
-                current=current[last_break:]
-                last_break=-1
-            else:
-                groups.append(' '.join(current))
-                current=[]
+        if re.search(r'[.!?]$',word):
+            last_break=len(current); last_clause=-1
+        elif CLAUSE_RE.search(word):
+            last_clause=len(current)
+        at_cap = len(current) >= SENTENCE_CAP
+        if last_break>0 and (len(current)>=limit or at_cap):
+            boundary = last_break
+        elif last_clause>0 and (at_cap or len(current)>=limit):
+            boundary = last_clause
+        else:
+            boundary = 0
+        if boundary:
+            groups.append(' '.join(current[:boundary]))
+            current = current[boundary:]
+            last_break = -1
+            last_clause = -1
     if current:
         groups.append(' '.join(current))
+    # Any group still too long for the caption band is split at a clause mark,
+    # then — if still too long — at the word boundary nearest the middle, so
+    # no caption is ever left unrenderable or cut mid-word.
+    # Note: the band allows up to 3 lines, but captions are read as quick
+    # bursts, so anything needing 3 lines is split into 2 cues instead.
+    MAX_LINES = 2
+    final = []
+    for group in groups:
+        try:
+            from retrobyte_video_format import caption_layout as _cl
+            body, px = _cl(group)
+            if body.count("\n") + 1 <= MAX_LINES:
+                final.append(group)
+                continue
+        except Exception:
+            body, px = "", 0
+        split = _clause_split(group, limit)
+        if len(split) > 1:
+            final.extend(split)
+            continue
+        # No clause mark: fall back to an even whole-word split (word-safe).
+        pieces = _clause_split(group, limit)
+        final.extend(pieces) if len(pieces) > 1 else final.append(group)
+    groups = final
+    # The layout guard must also account for a long single sentence that never
+    # got a split opportunity (no clause marks, few words): force a word-safe
+    # split if the band still cannot render it.
+    stable = []
+    for group in groups:
+        try:
+            from retrobyte_video_format import caption_layout as _cl
+            _cl(group)
+            body, px = _cl(group)
+            if body.count("\n") + 1 <= MAX_LINES:
+                stable.append(group)
+                continue
+        except Exception:
+            body, px = "", 0
+        # Too many lines (or unrenderable): split at the word boundary nearest
+        # the middle. Both halves must fit on their own.
+        words = group.split()
+        half = len(words) // 2
+        split_at = None
+        for cut in range(half, len(words)):
+            try:
+                _cl(" ".join(words[:cut]))
+                _cl(" ".join(words[cut:]))
+                split_at = cut
+                break
+            except Exception:
+                continue
+        if split_at:
+            stable.append(" ".join(words[:split_at]))
+            stable.append(" ".join(words[split_at:]))
+        else:
+            # Last resort: hard word split so a cue is never left unrenderable.
+            stable.append(" ".join(words[:limit]))
+            stable.append(" ".join(words[limit:]))
+    groups = stable
     cues=[];offset=0
     for group in groups:
         count=len(group.split());end=offset+count
