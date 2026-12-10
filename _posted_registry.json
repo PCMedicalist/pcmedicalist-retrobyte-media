@@ -12,6 +12,7 @@
     "The Beige Computer Keyboard",
     "The CD Burner",
     "The CD-R Write-Once Disc",
+    "The CD-ROM Drive",
     "The CD-ROM Encyclopedia",
     "The CRT Degauss Button",
     "The CRT Screen Burn-In",
@@ -86,9 +87,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The AlphaSmart KeyBooster",
+    "title": "The CD-ROM Drive",
     "slot": 0,
-    "file": "disc_video_2026-12-07T111118Z-d0-the-alphasmart-keybooster.mp4",
-    "ts": "2026-12-07T11:12:05.768273Z"
+    "file": "disc_video_2026-12-10T215942Z-d0-the-cd-rom-drive.mp4",
+    "ts": "2026-12-10T22:00:29.701427Z"
   }
 }
