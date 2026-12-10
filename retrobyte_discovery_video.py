@@ -80,18 +80,25 @@ def load_posted() -> set:
     # when the legacy archive had covered the same subject. Counting the legacy
     # copy would retire them forever and exhaust the fresh queue prematurely.
     fresh_keys = {_topic_key(title) for title, _angle in load_episodes()}
-    for legacy in SERIES_FILES:
-        if legacy.exists():
-            text = legacy.read_text(encoding="utf-8", errors="ignore")
-            for m in re.finditer(r"^#+\s*\d{1,3}\s*[—-]\s*(.+)$", text, re.M):
-                key = _topic_key(m.group(1))
-                if key and key not in fresh_keys:
-                    posted.add(key)
+    # Legacy series documents are style guides, not topic ledgers — their "## N"
+    # headings are prose ("25 x 5-Second OpenArt Video Scripts"), so the
+    # old union of their headings polluted the posted set with non-topics and
+    # shadowed live catalog entries. The catalog + the two real ledgers
+    # (_posted_registry.json, .retrobyte_post_state.json) are authoritative.
+    # (Legacy subject history is preserved inside the ledgers themselves.)
     publisher_state = _read_json_history(HERE / ".retrobyte_post_state.json")
+    # Only count subjects that exist in the current fresh catalog. Legacy
+    # postings from pre-catalog naming (all-caps "THE WALKMAN" etc.) must not
+    # shadow live topics and exhaust the queue; this matches the SERIES_FILES
+    # filter above.
     for value in publisher_state.get("posted_episodes", []):
-        posted.add(_topic_key(value))
+        key = _topic_key(value)
+        if key and key in fresh_keys:
+            posted.add(key)
     for item in publisher_state.get("history", []):
-        posted.add(_topic_key(item.get("episode", "")))
+        key = _topic_key(item.get("episode", ""))
+        if key and key in fresh_keys:
+            posted.add(key)
     return {key for key in posted if key}
 
 

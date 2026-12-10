@@ -1,25 +1,11 @@
 {
   "titles": [
-    "THE COMPUTER SPEAKERS",
-    "THE CRT TELEVISION",
-    "THE DIGITAL ALARM CLOCK",
-    "THE DISPOSABLE CAMERA",
-    "THE ETHERNET HUB",
-    "THE FLOPPY DISK",
-    "THE OLD COMPUTER JOYSTICK",
     "THE OVERHEAD PROJECTOR",
-    "THE POCKET CALCULATOR",
-    "THE POLAROID CAMERA",
-    "THE RABBIT-EAR ANTENNA",
-    "THE ROTARY PHONE",
-    "THE SCSI SCANNER",
-    "THE SLIDE PROJECTOR",
-    "THE TAMAGOTCHI",
-    "THE TRACKBALL",
-    "THE WALKMAN",
+    "The 3.5-Inch Floppy Disk",
     "The 3D Glasses With Red And Blue Lenses",
     "The 5.25-Inch Floppy Disk",
     "The AOL Installation Disc",
+    "The AlphaSmart KeyBooster",
     "The Answering Machine Outgoing Message",
     "The Atari 2600 Joystick",
     "The Audio Mixing Board",
@@ -100,9 +86,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The 5.25-Inch Floppy Disk",
+    "title": "The AlphaSmart KeyBooster",
     "slot": 0,
-    "file": "disc_video_2026-12-06T111137Z-d0-the-5-25-inch-floppy-disk.mp4",
-    "ts": "2026-12-06T11:12:23.640285Z"
+    "file": "disc_video_2026-12-07T111118Z-d0-the-alphasmart-keybooster.mp4",
+    "ts": "2026-12-07T11:12:05.768273Z"
   }
 }

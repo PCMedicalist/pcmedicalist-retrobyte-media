@@ -258,3 +258,33 @@ Angle: A rigid square slug held more files than its thicker cousin.
 
 ## 85 — The AlphaSmart KeyBooster
 Angle: A slim portable keyboard docked on a laptop to speed up typing anywhere.
+
+## 86 — The CD-ROM Drive
+Angle: A tray that spun a shiny disc fast enough to read a whole encyclopedia in seconds.
+
+## 87 — The DVD Player
+Angle: A living-room box that fit an entire movie on a disc the size of a floppy's bigger sibling.
+
+## 88 — The VCR
+Angle: A tape counter and a remote that programmed recording from across the room.
+
+## 89 — The Dial-Up Modem
+Angle: A loud handshake that tied up the phone line to reach the internet at 56 kilobits.
+
+## 90 — The Public Phone Booth
+Angle: A payphone, a rotary dial, and a few coins for a call to anyone.
+
+## 91 — The Slide Projector
+Angle: A carousel of 35mm slides and a beam that threw them onto a wall.
+
+## 92 — The Pocket Calculator
+Angle: A solar-backed calculator that added and multiplied in a case that fit a palm.
+
+## 93 — The Digital Watch
+Angle: A LED face that glowed in the dark and told time with exact segments.
+
+## 94 — The Game Boy
+Angle: A grey brick with a dot-matrix screen that fit in a shirt pocket.
+
+## 95 — The Nokia Brick Phone
+Angle: A monochrome screen and a numeric keypad that fit a jeans pocket and lasted days.
