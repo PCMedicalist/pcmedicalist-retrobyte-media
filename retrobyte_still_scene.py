@@ -95,6 +95,11 @@ _ENVIRONMENTS = {
               "empty and atmospheric, no people",
     "scanner glass": "a dim 1980s office supply room with warm amber light and "
                     "dark carpet, empty and atmospheric, no people",
+    "slide projector": "a dim 1980s classroom or home theater with a projection "
+                      "screen glow, dark walls, warm amber practical, empty and "
+                      "atmospheric, no people",
+    "projector": "a dim 1980s room with a projection screen glow and dark walls, "
+                "warm amber practical, empty and atmospheric, no people",
 }
 
 # Fallback environment when no keyword matches. Deliberately NOT a computer lab
@@ -145,6 +150,8 @@ def scene_prompt(subject: str = "") -> str:
         ("modem", "modem"),
         ("floppy", "floppy"),
         ("scanner", "scanner"),
+        ("slide projector", "slide projector"),
+        ("projector", "projector"),
         ("printer", "printer"),
         ("keyboard", "keyboard"),
         ("mouse", "mouse"),

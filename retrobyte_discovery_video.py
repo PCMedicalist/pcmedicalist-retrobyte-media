@@ -969,6 +969,30 @@ def main():
              "--out", str(scene)], stdout=log, stderr=subprocess.STDOUT, timeout=600)
     if generated.returncode or not scene.is_file():
         raise RuntimeError(f"Stationary diffusion failed: {log_path.read_text()[-2000:]}")
+
+    # INTEGRITY GUARD (2026-12-12): the scene still is the BACKGROUND and the
+    # subject is composited separately. If the diffusion prompt still shows the
+    # legacy "computer lab / desk lights" signature for a topic that is not
+    # genuinely a computer, the render would put desks/office chairs behind the
+    # subject -- a visual/narration mismatch that destroys integrity. Refuse to
+    # continue rather than stage or publish a mismatched image.
+    _scene_json = run_dir / "diffusion-scene.json"
+    if _scene_json.is_file():
+        try:
+            _sp = json.loads(_scene_json.read_text()).get("prompt", "")
+        except (OSError, ValueError):
+            _sp = ""
+        _sl = _sp.lower()
+        _is_computer_topic = any(t in subject.lower() for t in (
+            "computer", "keyboard", "mouse", "monitor", "crt", "modem",
+            "floppy", "disk", "scanner", "printer", "pager", "tower",
+            "power switch", "mouse ball", "microphone", "notebook",
+        ))
+        if ("desk lights" in _sl or "computer lab" in _sl) and not _is_computer_topic:
+            raise RuntimeError(
+                "INTEGRITY GUARD: scene prompt shows legacy desk/computer-lab "
+                f"setting for non-computer topic {subject!r}. Refusing to stage. "
+                f"prompt={_sp[:200]!r}")
     mp3 = run_dir / "narration.mp3"
     print("[discovery-gen] synthesizing approved local Fenrir narration", flush=True)
     voice = synthesize_local_voice(narration, mp3)

@@ -73,6 +73,7 @@
     "The Scanner Glass Bed",
     "The Seiko Quizzler",
     "The Shareware Registration Card",
+    "The Slide Projector",
     "The Slide Rule",
     "The TRS-80 Model I",
     "The TV Antenna Rotator",
@@ -91,9 +92,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Public Phone Booth",
+    "title": "The Slide Projector",
     "slot": 0,
-    "file": "disc_video_2026-12-12T111127Z-d0-the-public-phone-booth.mp4",
-    "ts": "2026-12-12T11:12:11.570569Z"
+    "file": "disc_video_2026-12-12T225052Z-d0-the-slide-projector.mp4",
+    "ts": "2026-12-12T22:51:40.356663Z"
   }
 }
