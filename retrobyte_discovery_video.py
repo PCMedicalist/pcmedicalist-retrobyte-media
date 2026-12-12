@@ -217,6 +217,7 @@ WIKIMEDIA_TITLES = {
 # choice auditable and avoid ambiguous matches (e.g. "the floppy disk save
 # icon" vs "the floppy disk" for the write-protect tab).
 SUBJECT_ALIASES = {
+    "the public phone booth": "the rotary dial telephone",   # payphone/rotary subject
     "the floppy disk write-protect tab": "the floppy disk",
     "the dial-up modem speaker": "the dial-up modem",
     "the crt degauss button": "the cathode ray tube",

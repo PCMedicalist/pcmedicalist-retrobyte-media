@@ -15,14 +15,113 @@ import subprocess
 from retrobyte_video_format import FORMAT, PROFILE_SHA256
 
 
+# Subject-token -> environment art direction. The diffusion still is the
+# BACKGROUND; the actual subject is composited as a separate card, so these
+# describe the SETTING that belongs around the object, not the object itself.
+# Every entry avoids desks/office chairs and any product/device rendering.
+_ENVIRONMENTS = {
+    # telecom / telephony
+    "phone": "a weathered public phone kiosk on a rainy 1980s city street at dusk, "
+             "wet pavement reflections, distant streetlights, atmospheric haze, "
+             "dark stone and glass, no people",
+    "rotary": "a dim mid-century telephone exchange office with pegboard and "
+              "cable trays, warm amber practical lamps, dark wood, empty and "
+              "atmospheric, no people",
+    "payphone": "a quiet 1980s city sidewalk at dusk with a distant phone kiosk, "
+                "neon shop glow, wet asphalt, atmospheric depth, no people",
+    "telephone": "a cluttered mid-century switchboard room with row of muted "
+                 "telephone handsets in shadow, amber lamplight, dark walls, "
+                 "empty and atmospheric, no people",
+    "answering machine": "a quiet home study desk with a tape recorder and "
+                         "soft lamp glow, dark wood, warm amber, shallow depth, "
+                         "no people",
+    # audio / media
+    "cassette": "a dim recording studio control room with a reel-to-reel machine "
+                "silhouette, warm amber light, dark acoustic panels, empty, "
+                "atmospheric, no people",
+    "vhs": "a dim 1980s video editing suite with a CRT monitor glow on a dark "
+           "wall, blue-cyan edge light, empty, atmospheric, no people",
+    "tape": "a dim cassette archive shelf with soft amber light and dust haze, "
+            "dark wood, empty and atmospheric, no people",
+    "minidisc": "a dim 1990s studio desk with soft amber light and dark wood, "
+                "empty and atmospheric, no people",
+    "laserdisc": "a dim 1980s media room with a CRT glow on a dark wall, "
+                 "cyan edge light, empty and atmospheric, no people",
+    "compact disc": "a dim 1990s audio studio with soft amber practical light, "
+                   "dark surfaces, empty and atmospheric, no people",
+    "walkman": "a dim 1980s bedroom corner with soft amber lamplight and dark "
+              "wood, empty and atmospheric, no people",
+    # computers / hardware
+    "computer": "a retro computer lab with dark graphite workstations, warm amber "
+               "desk lamps, restrained cyan edge light, clean and empty, "
+               "atmospheric depth, no people",
+    "keyboard": "a dim 1980s office desk with a single warm amber lamp, dark wood, "
+               "empty and atmospheric, no people",
+    "mouse": "a dim 1980s desk with a warm amber lamp and dark wood, empty, "
+            "atmospheric, no people",
+    "monitor": "a dark room with a single softly glowing CRT and cyan edge light, "
+              "warm amber practical, empty and atmospheric, no people",
+    "crt": "a dark room with a single softly glowing CRT and cyan edge light, "
+          "warm amber practical, empty and atmospheric, no people",
+    "modem": "a dim 1980s communications closet with cable trays and warm amber "
+            "practical light, empty and atmospheric, no people",
+    "floppy": "a dim retro electronics bench with a warm amber lamp, dark surface, "
+             "empty and atmospheric, no people",
+    "disk": "a dim retro electronics bench with a warm amber lamp, dark surface, "
+           "empty and atmospheric, no people",
+    "scanner": "a dim 1980s office supply room with warm amber light and dark "
+              "carpet, empty and atmospheric, no people",
+    "camera": "a dim photo studio with a soft amber practical and dark backdrop, "
+             "empty and atmospheric, no people",
+    "polaroid": "a dim 1970s photo corner with warm amber lamplight and dark wood, "
+               "empty and atmospheric, no people",
+    # games / portable
+    "game boy": "a dim 1990s bedroom corner with soft amber lamplight and dark "
+               "wood, empty and atmospheric, no people",
+    "tamagotchi": "a dim 1990s desk with a warm amber lamp and dark surface, "
+                 "empty and atmospheric, no people",
+    "pager": "a dim 1980s office desk with a warm amber lamp and dark wood, "
+            "empty and atmospheric, no people",
+    "playstation": "a dim 1990s media corner with a soft amber practical and dark "
+                  "wall, empty and atmospheric, no people",
+    # misc
+    "calculator": "a dim 1980s desk with a warm amber lamp and dark wood, empty "
+                 "and atmospheric, no people",
+    "watch": "a dim 1980s desk with a warm amber lamp and dark wood, empty and "
+            "atmospheric, no people",
+    "printer": "a dim 1980s office corner with warm amber light and dark carpet, "
+              "empty and atmospheric, no people",
+    "scanner glass": "a dim 1980s office supply room with warm amber light and "
+                    "dark carpet, empty and atmospheric, no people",
+}
+
+# Fallback environment when no keyword matches. Deliberately NOT a computer lab
+# and NOT an office/desk interior: an abstract, atmospheric retro set so an
+# unmatched topic never renders desks and office chairs.
+_DEFAULT_ENVIRONMENT = (
+    "a dim atmospheric retro-futurist set, dark graphite and deep navy surfaces, "
+    "warm amber practical light, restrained cyan edge lighting, clean empty "
+    "platform, atmospheric depth, polished 3D environment, "
+    "vertical social-video composition, no text"
+)
+
+
 def scene_prompt(subject: str = "") -> str:
-    """Atmosphere-only art direction; exact props are composited separately."""
-    return (
-        "cinematic retro-futurist computer lab, dark graphite room, warm amber "
-        "practical desk lights, restrained cyan edge lighting, clean empty "
-        "display platform, atmospheric depth, polished 3D environment, "
-        "vertical social-video composition, no text"
-    )
+    """Topic-aware background art direction.
+
+    The subject itself is composited separately (see compose_frame), so this
+    describes the ENVIRONMENT around it. It used to be a hardcoded 'computer
+    lab / desk lights' regardless of topic, which put desks and office chairs
+    behind every subject -- including phone booths -- and broke visual
+    integrity. Now we match the subject to a fitting setting and fall back to
+    a neutral non-office set.
+    """
+    key = (subject or "").casefold()
+    for token, env in _ENVIRONMENTS.items():
+        if token in key:
+            return (env + ", cinematic depth, polished 3D environment, "
+                    "vertical social-video composition, no text")
+    return _DEFAULT_ENVIRONMENT
 
 
 def _free_local_vram():
