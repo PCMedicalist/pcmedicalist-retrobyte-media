@@ -51,6 +51,8 @@ _ENVIRONMENTS = {
                    "dark surfaces, empty and atmospheric, no people",
     "walkman": "a dim 1980s bedroom corner with soft amber lamplight and dark "
               "wood, empty and atmospheric, no people",
+    "computer microphone": "a dim 1980s studio with a soft amber practical and "
+                         "dark acoustic wall, empty and atmospheric, no people",
     # computers / hardware
     "computer": "a retro computer lab with dark graphite workstations, warm amber "
                "desk lamps, restrained cyan edge light, clean and empty, "
@@ -117,10 +119,49 @@ def scene_prompt(subject: str = "") -> str:
     a neutral non-office set.
     """
     key = (subject or "").casefold()
-    for token, env in _ENVIRONMENTS.items():
-        if token in key:
-            return (env + ", cinematic depth, polished 3D environment, "
-                    "vertical social-video composition, no text")
+    # Ordered most-specific-first so e.g. "microphone" (contains "phone") does
+    # NOT match the phone-kiosk rule. Each entry is (phrase-in-subject, env key).
+    rules = [
+        ("answering machine", "answering machine"),
+        ("microphone", "computer microphone"),
+        ("computer lab chairs", "computer"),
+        ("phone booth", "phone"),
+        ("payphone", "phone"),
+        ("rotary phone", "phone"),
+        ("public phone", "phone"),
+        ("phone kiosk", "phone"),
+        ("rotary", "rotary"),
+        ("telephone", "rotary"),
+        ("cassette", "cassette"),
+        ("walkman", "walkman"),
+        ("minidisc", "minidisc"),
+        ("laserdisc", "laserdisc"),
+        ("compact disc", "compact disc"),
+        ("game boy", "game boy"),
+        ("tamagotchi", "tamagotchi"),
+        ("playstation", "playstation"),
+        ("calculator", "calculator"),
+        ("polaroid", "polaroid"),
+        ("modem", "modem"),
+        ("floppy", "floppy"),
+        ("scanner", "scanner"),
+        ("printer", "printer"),
+        ("keyboard", "keyboard"),
+        ("mouse", "mouse"),
+        ("monitor", "monitor"),
+        ("crt", "crt"),
+        ("computer", "computer"),
+        ("pager", "pager"),
+        ("camera", "camera"),
+        ("disk", "disk"),
+        ("tape", "tape"),
+        ("vhs", "vhs"),
+        ("watch", "watch"),
+    ]
+    for phrase, env_key in rules:
+        if phrase in key and env_key in _ENVIRONMENTS:
+            return (_ENVIRONMENTS[env_key] + ", cinematic depth, polished 3D "
+                    "environment, vertical social-video composition, no text")
     return _DEFAULT_ENVIRONMENT
 
 
