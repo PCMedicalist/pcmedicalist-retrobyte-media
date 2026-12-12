@@ -34,7 +34,9 @@
     "The Computer Startup Beep",
     "The Computer Tower Power Switch",
     "The DIP Switch",
+    "The DVD Player",
     "The Desktop Computer Speaker",
+    "The Dial-Up Modem",
     "The Dial-Up Modem Speaker",
     "The Digital Photo Memory Card",
     "The Digital Voice Recorder",
@@ -65,6 +67,7 @@
     "The PlayStation Memory Card",
     "The Portable CD Player",
     "The Portable DVD Player",
+    "The Public Phone Booth",
     "The Radio Cassette Player",
     "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
@@ -78,6 +81,7 @@
     "The Television Channel Knob",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
+    "The VCR",
     "The VGA Cable",
     "The VHS Tape",
     "The VHS Tracking Knob",
@@ -87,9 +91,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The CD-ROM Drive",
+    "title": "The Public Phone Booth",
     "slot": 0,
-    "file": "disc_video_2026-12-10T215942Z-d0-the-cd-rom-drive.mp4",
-    "ts": "2026-12-10T22:00:29.701427Z"
+    "file": "disc_video_2026-12-12T111127Z-d0-the-public-phone-booth.mp4",
+    "ts": "2026-12-12T11:12:11.570569Z"
   }
 }
