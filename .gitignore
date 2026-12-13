@@ -20,6 +20,7 @@
 !tests/
 !tests/test_generation_media.py
 !tests/fixtures/
+!tests/fixtures/*.png
 
 # Stationary diffusion renderer and its regression coverage.
 !retrobyte_still_scene.py
