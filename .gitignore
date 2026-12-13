@@ -26,6 +26,10 @@
 !tests/test_still_video.py
 !STILL_VIDEO_PIPELINE.md
 
+# Zero-shot CLIP scene verifier (third integrity layer).
+!clip_scene_verify.py
+!tests/test_clip_scene_verify.py
+
 # Review media is separate from the social poster input directory.
 !reviews/
 !reviews/retrobyte-palmpilot-still-review-20261018.mp4
