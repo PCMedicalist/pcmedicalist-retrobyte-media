@@ -89,8 +89,8 @@ _ENVIRONMENTS = {
     # misc
     "calculator": "a dim 1980s desk with a warm amber lamp and dark wood, empty "
                  "and atmospheric, no people",
-    "watch": "a dim 1980s desk with a warm amber lamp and dark wood, empty and "
-            "atmospheric, no people",
+    "watch": "a dim 1980s nightstand with a dark wooden surface and a warm amber "
+                  "practical, empty and atmospheric, no people",
     "printer": "a dim 1980s office corner with warm amber light and dark carpet, "
               "empty and atmospheric, no people",
     "scanner glass": "a dim 1980s office supply room with warm amber light and "

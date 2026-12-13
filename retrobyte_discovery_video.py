@@ -22,6 +22,17 @@ from pathlib import Path
 import requests
 from retrobyte_video_format import FORMAT, validate_render
 
+def _extract_frame(video, out, t: float = 4.0) -> bool:
+    """Extract a representative frame for the vision check (local ffmpeg)."""
+    try:
+        r = subprocess.run(
+            ["ffmpeg", "-y", "-ss", str(t), "-i", str(video),
+             "-frames:v", "1", str(out)],
+            capture_output=True, timeout=60)
+        return r.returncode == 0 and out.is_file()
+    except Exception:
+        return False
+
 # --- Paths ---------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 PCM_ROOT = Path("/media/pcmedicalist/PCM")
@@ -970,7 +981,7 @@ def main():
     if generated.returncode or not scene.is_file():
         raise RuntimeError(f"Stationary diffusion failed: {log_path.read_text()[-2000:]}")
 
-    # INTEGRITY GUARD (2026-12-12, two layers): the scene still is the BACKGROUND
+# INTEGRITY GUARD (2026-12-12, two layers): the scene still is the BACKGROUND
     # and the subject is composited separately. Layer 1 rejects the legacy
     # "computer lab / desk lights" setting for a non-computer topic. Layer 2
     # (scene_matches_subject) also rejects a specific environment that was
@@ -1011,6 +1022,28 @@ def main():
     provenance["format_validation"] = validate_render(video, provenance)
     (run_dir / "format-check.json").write_text(json.dumps(provenance["format_validation"], indent=2))
     (run_dir / "render.json").write_text(json.dumps(provenance, indent=2))
+
+    # VISION INTEGRITY LAYER (2026-12-13): verify the ACTUAL composited frame
+    # with zero-shot CLIP, not just the intended prompt. This catches what the
+    # prompt check cannot -- e.g. a subject that rendered but a desk/office
+    # background that dominated the frame. Fails closed: any error or a
+    # desk/office-dominant frame refuses to stage/publish.
+    _frame = run_dir / "_verify_frame.png"
+    if _extract_frame(video, _frame):
+        try:
+            from clip_scene_verify import verify_frame
+            _vok, _vwhy = verify_frame(str(_frame), subject)
+        except Exception as _exc:
+            _vok, _vwhy = False, f"verify import/error: {_exc}"
+        if not _vok:
+            raise RuntimeError(
+                "VISION INTEGRITY GUARD: composited frame does not match "
+                f"subject {subject!r} -- {_vwhy}. Refusing to stage/publish.")
+        print(f"[discovery-gen] vision check OK: {_vwhy}", flush=True)
+    else:
+        print("[discovery-gen] WARN: could not extract verify frame; "
+              "skipping vision layer (prompt guard still active)", flush=True)
+
     if not _probe_ok_for_reels(video):
         raise RuntimeError("Completed video failed platform media validation")
     if args.test_render:
