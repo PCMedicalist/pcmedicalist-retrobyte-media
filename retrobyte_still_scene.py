@@ -135,6 +135,10 @@ def scene_prompt(subject: str = "") -> str:
         ("rotary phone", "phone"),
         ("public phone", "phone"),
         ("phone kiosk", "phone"),
+        ("brick phone", "phone"),
+        ("nokia", "phone"),
+        ("cell phone", "phone"),
+        ("mobile phone", "phone"),
         ("rotary", "rotary"),
         ("telephone", "rotary"),
         ("cassette", "cassette"),
@@ -163,6 +167,7 @@ def scene_prompt(subject: str = "") -> str:
         ("disk", "disk"),
         ("tape", "tape"),
         ("vhs", "vhs"),
+        ("vcr", "vhs"),
         ("watch", "watch"),
     ]
     for phrase, env_key in rules:
@@ -170,6 +175,82 @@ def scene_prompt(subject: str = "") -> str:
             return (_ENVIRONMENTS[env_key] + ", cinematic depth, polished 3D "
                     "environment, vertical social-video composition, no text")
     return _DEFAULT_ENVIRONMENT
+
+
+def expected_environment_key(subject: str) -> str | None:
+    """The env key scene_prompt() SHOULD pick for this subject, or None if the
+    subject is unmatched (legitimately falls back to the neutral default)."""
+    key = (subject or "").casefold()
+    rules = [
+        ("answering machine", "answering machine"),
+        ("microphone", "computer microphone"),
+        ("computer lab chairs", "computer"),
+        ("phone booth", "phone"), ("payphone", "phone"),
+        ("rotary phone", "phone"), ("public phone", "phone"),
+        ("brick phone", "phone"), ("nokia", "phone"),
+        ("cell phone", "phone"), ("mobile phone", "phone"),
+        ("phone kiosk", "phone"), ("rotary", "rotary"), ("telephone", "rotary"),
+        ("cassette", "cassette"), ("walkman", "walkman"),
+        ("minidisc", "minidisc"), ("laserdisc", "laserdisc"),
+        ("compact disc", "compact disc"), ("game boy", "game boy"),
+        ("tamagotchi", "tamagotchi"), ("playstation", "playstation"),
+        ("calculator", "calculator"), ("polaroid", "polaroid"),
+        ("modem", "modem"), ("floppy", "floppy"), ("scanner", "scanner"),
+        ("slide projector", "slide projector"), ("projector", "projector"),
+        ("printer", "printer"), ("keyboard", "keyboard"), ("mouse", "mouse"),
+        ("monitor", "monitor"), ("crt", "crt"), ("computer", "computer"),
+        ("pager", "pager"), ("camera", "camera"), ("disk", "disk"),
+        ("disk", "disk"), ("tape", "tape"), ("vhs", "vhs"), ("vcr", "vhs"), ("watch", "watch"),
+    ]
+    for phrase, env_key in rules:
+        if phrase in key and env_key in _ENVIRONMENTS:
+            return env_key
+    return None
+
+
+# Words that indicate the legacy generic desk/office interior. Any of these in
+# a non-computer topic's scene is a visual/narration mismatch (the integrity
+# failure this guard exists to prevent).
+_DESK_OFFICE_WORDS = (
+    "desk lights", "computer lab", "office chair", "office desk",
+    "workstation", "ergonomic", "cubicle",
+)
+
+
+def scene_matches_subject(subject: str, prompt: str) -> tuple[bool, str]:
+    """Second integrity layer: does the generated scene ENVIRONMENT match the
+    subject, beyond just 'not the old desk prompt'?
+
+    Returns (ok, reason). Rejects:
+      * the legacy desk/computer-lab prompt for a non-computer topic, and
+      * a specific environment that was clearly expected for this subject but
+        the prompt did not use (e.g. a phone booth that got the neutral set).
+    Allows the neutral default ONLY for genuinely unmatched subjects.
+    """
+    sl = (prompt or "").lower()
+    key = (subject or "").casefold()
+    is_computer = any(t in key for t in (
+        "computer", "keyboard", "mouse", "monitor", "crt", "modem", "floppy",
+        "disk", "scanner", "printer", "pager", "tower", "power switch",
+        "mouse ball", "microphone", "notebook",
+    ))
+
+    # Layer 1: legacy desk/office interior for a non-computer topic.
+    if (not is_computer) and any(w in sl for w in _DESK_OFFICE_WORDS):
+        return False, ("legacy desk/office interior for non-computer topic "
+                      f"{subject!r}")
+
+    # Layer 2: expected specific environment but prompt doesn't reflect it.
+    env_key = expected_environment_key(subject)
+    if env_key is not None:
+        # The chosen environment's signature tokens. If the prompt looks like a
+        # DIFFERENT specific environment (contains another env's strong tokens)
+        # or the neutral default while a specific env was expected, that's a
+        # mismatch. The neutral default is only acceptable when nothing matched.
+        if _DEFAULT_ENVIRONMENT[:40].lower() in sl and env_key != "default":
+            return False, (f"expected {env_key!r} environment for {subject!r} "
+                          "but got the neutral fallback")
+    return True, "ok"
 
 
 def _free_local_vram():

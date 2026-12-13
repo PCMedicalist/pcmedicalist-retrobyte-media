@@ -970,29 +970,29 @@ def main():
     if generated.returncode or not scene.is_file():
         raise RuntimeError(f"Stationary diffusion failed: {log_path.read_text()[-2000:]}")
 
-    # INTEGRITY GUARD (2026-12-12): the scene still is the BACKGROUND and the
-    # subject is composited separately. If the diffusion prompt still shows the
-    # legacy "computer lab / desk lights" signature for a topic that is not
-    # genuinely a computer, the render would put desks/office chairs behind the
-    # subject -- a visual/narration mismatch that destroys integrity. Refuse to
-    # continue rather than stage or publish a mismatched image.
+    # INTEGRITY GUARD (2026-12-12, two layers): the scene still is the BACKGROUND
+    # and the subject is composited separately. Layer 1 rejects the legacy
+    # "computer lab / desk lights" setting for a non-computer topic. Layer 2
+    # (scene_matches_subject) also rejects a specific environment that was
+    # expected for the subject but not used (e.g. a VCR that got the neutral
+    # set), so a mismatched render can never reach staging or Buffer.
     _scene_json = run_dir / "diffusion-scene.json"
     if _scene_json.is_file():
         try:
             _sp = json.loads(_scene_json.read_text()).get("prompt", "")
         except (OSError, ValueError):
             _sp = ""
-        _sl = _sp.lower()
-        _is_computer_topic = any(t in subject.lower() for t in (
-            "computer", "keyboard", "mouse", "monitor", "crt", "modem",
-            "floppy", "disk", "scanner", "printer", "pager", "tower",
-            "power switch", "mouse ball", "microphone", "notebook",
-        ))
-        if ("desk lights" in _sl or "computer lab" in _sl) and not _is_computer_topic:
+        try:
+            from retrobyte_still_scene import scene_matches_subject
+            _ok, _why = scene_matches_subject(subject, _sp)
+        except Exception as _exc:  # guard must fail closed, never silently pass
             raise RuntimeError(
-                "INTEGRITY GUARD: scene prompt shows legacy desk/computer-lab "
-                f"setting for non-computer topic {subject!r}. Refusing to stage. "
-                f"prompt={_sp[:200]!r}")
+                f"INTEGRITY GUARD: could not evaluate scene match for "
+                f"{subject!r}: {_exc}. Refusing to stage.")
+        if not _ok:
+            raise RuntimeError(
+                "INTEGRITY GUARD: scene does not match subject "
+                f"{subject!r} -- {_why}. prompt={_sp[:200]!r}. Refusing to stage.")
     mp3 = run_dir / "narration.mp3"
     print("[discovery-gen] synthesizing approved local Fenrir narration", flush=True)
     voice = synthesize_local_voice(narration, mp3)

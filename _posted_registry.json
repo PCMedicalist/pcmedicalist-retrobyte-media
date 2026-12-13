@@ -40,6 +40,7 @@
     "The Dial-Up Modem Speaker",
     "The Digital Photo Memory Card",
     "The Digital Voice Recorder",
+    "The Digital Watch",
     "The Dot Matrix Fanfold Paper",
     "The Dot Matrix Printer",
     "The Electronic Dictionary",
@@ -48,6 +49,7 @@
     "The Film Scanner",
     "The Floppy Disk Save Icon",
     "The Floppy Disk Write-Protect Tab",
+    "The Game Boy",
     "The Game Cartridge Contact Pins",
     "The Handheld Bar Code Scanner",
     "The Handheld GPS Receiver",
@@ -58,6 +60,7 @@
     "The LaserDisc",
     "The MiniDisc",
     "The Modem Handshake",
+    "The Nokia Brick Phone",
     "The PC Turbo Button",
     "The PDA",
     "The PS/2 Connector",
@@ -65,6 +68,7 @@
     "The PalmPilot Stylus",
     "The Parallel Port",
     "The PlayStation Memory Card",
+    "The Pocket Calculator",
     "The Portable CD Player",
     "The Portable DVD Player",
     "The Public Phone Booth",
@@ -92,9 +96,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Slide Projector",
+    "title": "The Nokia Brick Phone",
     "slot": 0,
-    "file": "disc_video_2026-12-12T225052Z-d0-the-slide-projector.mp4",
-    "ts": "2026-12-12T22:51:40.356663Z"
+    "file": "disc_video_2026-12-13T122531Z-d0-the-nokia-brick-phone.mp4",
+    "ts": "2026-12-13T12:26:14.574954Z"
   }
 }
