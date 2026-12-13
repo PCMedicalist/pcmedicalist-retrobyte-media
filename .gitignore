@@ -19,6 +19,7 @@
 # Offline regression coverage for scheduled video generation.
 !tests/
 !tests/test_generation_media.py
+!tests/fixtures/
 
 # Stationary diffusion renderer and its regression coverage.
 !retrobyte_still_scene.py
