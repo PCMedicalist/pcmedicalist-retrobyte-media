@@ -23,7 +23,6 @@
     "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
-    "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
@@ -42,6 +41,7 @@
     "The Digital Watch",
     "The Dot Matrix Fanfold Paper",
     "The Dot Matrix Printer",
+    "The Electronic Dictionary",
     "The Ethernet Crossover Cable",
     "The Fax Machine",
     "The Film Scanner",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Handheld GPS Receiver",
+    "title": "The Electronic Dictionary",
     "slot": 0,
-    "file": "disc_video_2026-12-14T074632Z-d0-the-handheld-gps-receiver.mp4",
-    "ts": "2026-12-14T07:47:23.868906Z"
+    "file": "disc_video_2026-12-14T075001Z-d0-the-electronic-dictionary.mp4",
+    "ts": "2026-12-14T07:50:50.417374Z"
   }
 }
