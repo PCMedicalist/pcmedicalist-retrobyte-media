@@ -83,6 +83,7 @@
     "The Trackball",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
+    "The VCR",
     "The VGA Cable",
     "The VHS Tape",
     "The VHS Tracking Knob",
@@ -92,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Trackball",
+    "title": "The VCR",
     "slot": 0,
-    "file": "disc_video_2026-12-14T090936Z-d0-the-trackball.mp4",
-    "ts": "2026-12-14T09:10:24.878353Z"
+    "file": "disc_video_2026-12-14T093610Z-d0-the-vcr.mp4",
+    "ts": "2026-12-14T09:36:57.971511Z"
   }
 }
