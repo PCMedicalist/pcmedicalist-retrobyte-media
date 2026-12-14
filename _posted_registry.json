@@ -48,7 +48,6 @@
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
     "The Game Cartridge Contact Pins",
-    "The Handheld Bar Code Scanner",
     "The Handheld GPS Receiver",
     "The IBM PC-5150 Tracker",
     "The Infrared TV Remote",
@@ -72,6 +71,7 @@
     "The Radio Cassette Player",
     "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
+    "The Seiko Quizzler",
     "The Shareware Registration Card",
     "The Slide Projector",
     "The Slide Rule",
@@ -93,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Commodore 64 Keyboard",
+    "title": "The Seiko Quizzler",
     "slot": 0,
-    "file": "disc_video_2026-12-14T085126Z-d0-the-commodore-64-keyboard.mp4",
-    "ts": "2026-12-14T08:52:14.937907Z"
+    "file": "disc_video_2026-12-14T085442Z-d0-the-seiko-quizzler.mp4",
+    "ts": "2026-12-14T08:55:30.027676Z"
   }
 }
