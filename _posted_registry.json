@@ -20,7 +20,6 @@
     "The Cassette Single",
     "The Cassette Tape",
     "The Cathode Ray Tube",
-    "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
     "The Computer Game Strategy Guide",
     "The Computer Lab Mouse Ball",
@@ -76,6 +75,7 @@
     "The Shareware Registration Card",
     "The Slide Projector",
     "The Slide Rule",
+    "The TRS-80 Model I",
     "The TV Antenna Rotator",
     "The Telephone Answering Cord",
     "The Telephone Line Splitter",
@@ -93,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Floppy Disk Write-Protect Tab",
+    "title": "The TRS-80 Model I",
     "slot": 0,
-    "file": "disc_video_2026-12-14T084451Z-d0-the-floppy-disk-write-protect-tab.mp4",
-    "ts": "2026-12-14T08:45:42.246461Z"
+    "file": "disc_video_2026-12-14T084809Z-d0-the-trs-80-model-i.mp4",
+    "ts": "2026-12-14T08:49:00.677438Z"
   }
 }
