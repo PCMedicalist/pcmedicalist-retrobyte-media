@@ -58,7 +58,6 @@
     "The Laser Printer",
     "The LaserDisc",
     "The MiniDisc",
-    "The Modem Handshake",
     "The Nokia Brick Phone",
     "The PC Turbo Button",
     "The PDA",
@@ -88,6 +87,7 @@
     "The USB Flash Drive",
     "The VCR",
     "The VGA Cable",
+    "The VHS Tape",
     "The VHS Tracking Knob",
     "The Video Game Arcade Stick",
     "The Windows 95 Start Menu",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Floppy Disk Save Icon",
+    "title": "The VHS Tape",
     "slot": 0,
-    "file": "disc_video_2026-12-14T075958Z-d0-the-floppy-disk-save-icon.mp4",
-    "ts": "2026-12-14T08:00:47.938524Z"
+    "file": "disc_video_2026-12-14T080336Z-d0-the-vhs-tape.mp4",
+    "ts": "2026-12-14T08:04:24.710534Z"
   }
 }
