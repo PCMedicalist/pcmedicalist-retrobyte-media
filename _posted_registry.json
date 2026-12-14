@@ -8,7 +8,6 @@
     "The AlphaSmart KeyBooster",
     "The Answering Machine Outgoing Message",
     "The Atari 2600 Joystick",
-    "The Audio Mixing Board",
     "The Beige Computer Keyboard",
     "The CD Burner",
     "The CD-R Write-Once Disc",
@@ -26,6 +25,7 @@
     "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
+    "The Computer Microphone",
     "The Computer Microphone Port",
     "The Computer Password Notebook",
     "The Computer Screensaver",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Portable CD Player",
+    "title": "The Computer Microphone",
     "slot": 0,
-    "file": "disc_video_2026-12-14T082638Z-d0-the-portable-cd-player.mp4",
-    "ts": "2026-12-14T08:27:27.879069Z"
+    "file": "disc_video_2026-12-14T082953Z-d0-the-computer-microphone.mp4",
+    "ts": "2026-12-14T08:30:43.875668Z"
   }
 }
