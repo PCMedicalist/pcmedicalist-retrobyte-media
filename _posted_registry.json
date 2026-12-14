@@ -38,13 +38,13 @@
     "The Dial-Up Modem",
     "The Dial-Up Modem Speaker",
     "The Digital Photo Memory Card",
+    "The Digital Voice Recorder",
     "The Digital Watch",
     "The Dot Matrix Fanfold Paper",
     "The Dot Matrix Printer",
     "The Electronic Dictionary",
     "The Ethernet Crossover Cable",
     "The Fax Machine",
-    "The Film Scanner",
     "The Floppy Disk Save Icon",
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Trackpoint Keyboard Nub",
+    "title": "The Digital Voice Recorder",
     "slot": 0,
-    "file": "disc_video_2026-12-14T072917Z-d0-the-trackpoint-keyboard-nub.mp4",
-    "ts": "2026-12-14T07:30:07.796922Z"
+    "file": "disc_video_2026-12-14T073245Z-d0-the-digital-voice-recorder.mp4",
+    "ts": "2026-12-14T07:33:34.574295Z"
   }
 }
