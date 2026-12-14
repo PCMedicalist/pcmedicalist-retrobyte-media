@@ -68,7 +68,6 @@
     "The Parallel Port",
     "The PlayStation Memory Card",
     "The Pocket Calculator",
-    "The Portable CD Player",
     "The Portable DVD Player",
     "The Public Phone Booth",
     "The Radio Cassette Player",
@@ -91,13 +90,14 @@
     "The VHS Tape",
     "The VHS Tracking Knob",
     "The Video Game Arcade Stick",
-    "The Windows 95 Start Menu"
+    "The Windows 95 Start Menu",
+    "The Zip Drive"
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Lab Mouse Ball",
+    "title": "The Zip Drive",
     "slot": 0,
-    "file": "disc_video_2026-12-14T082000Z-d0-the-computer-lab-mouse-ball.mp4",
-    "ts": "2026-12-14T08:20:50.984514Z"
+    "file": "disc_video_2026-12-14T082318Z-d0-the-zip-drive.mp4",
+    "ts": "2026-12-14T08:24:08.654332Z"
   }
 }
