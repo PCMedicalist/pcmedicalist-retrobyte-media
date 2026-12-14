@@ -45,7 +45,6 @@
     "The Fax Machine",
     "The Film Scanner",
     "The Floppy Disk Save Icon",
-    "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
     "The Game Cartridge Contact Pins",
     "The Handheld Bar Code Scanner",
@@ -78,6 +77,7 @@
     "The Slide Rule",
     "The TRS-80 Model I",
     "The TV Antenna Rotator",
+    "The Telephone Answering Cord",
     "The Telephone Line Splitter",
     "The Television Channel Knob",
     "The Trackball",
@@ -93,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Password Notebook",
+    "title": "The Telephone Answering Cord",
     "slot": 0,
-    "file": "disc_video_2026-12-14T083723Z-d0-the-computer-password-notebook.mp4",
-    "ts": "2026-12-14T08:38:13.954129Z"
+    "file": "disc_video_2026-12-14T084135Z-d0-the-telephone-answering-cord.mp4",
+    "ts": "2026-12-14T08:42:24.774230Z"
   }
 }
