@@ -4,31 +4,31 @@ These subjects are new to the published RetroByte catalog. Once a title is
 generated or posted, it is retired permanently; add a genuinely new subject
 here when this queue runs out.
 
-## 01 — The PalmPilot
+## 1 — The PalmPilot
 Angle: A pocket organizer that let people tap appointments and notes with a tiny stylus.
 
-## 02 — The MiniDisc
+## 2 — The MiniDisc
 Angle: A small cartridge protected a rewritable digital music disc you could record again and again.
 
-## 03 — The LaserDisc
+## 3 — The LaserDisc
 Angle: A shiny video disc the size of a record spun inside a player to show a movie.
 
-## 04 — The CD-ROM Encyclopedia
+## 4 — The CD-ROM Encyclopedia
 Angle: One disc could hold an illustrated reference library that used to fill whole shelves.
 
-## 05 — The CD Burner
+## 5 — The CD Burner
 Angle: A desktop drive could write a custom music mix onto a blank disc, one session at a time.
 
-## 06 — The Windows 95 Start Menu
+## 6 — The Windows 95 Start Menu
 Angle: One corner button opened a whole computer's programs, settings, and shut-down controls.
 
-## 07 — The Computer Screensaver
+## 7 — The Computer Screensaver
 Angle: When nobody touched the computer, bouncing shapes danced across the monitor to protect the display.
 
-## 08 — The PC Turbo Button
+## 8 — The PC Turbo Button
 Angle: A mysterious case button changed the speed setting of some older personal computers.
 
-## 09 — The VGA Cable
+## 9 — The VGA Cable
 Angle: A blue connector carried a computer picture to a monitor through a row of tiny pins.
 
 ## 10 — The Parallel Port
@@ -169,161 +169,137 @@ Angle: A small tape held one song on each side, sold cheap for fans who wanted a
 ## 55 — The Computer Password Notebook
 Angle: A handwritten list of logins lived beside the desk because remembering them all was impossible.
 
-## 56 — The Answering Machine Outgoing Message
-Angle: A recorded greeting told callers to leave their name and number after the tone.
-
-## 57 — The Desktop Computer Speaker
+## 56 — The Desktop Computer Speaker
 Angle: A small box beside the monitor beeped and booped with system sounds and game music.
 
-## 58 — The Radio Cassette Player
+## 57 — The Radio Cassette Player
 Angle: A boombox carried radio and tape together, with a handle for taking sound anywhere.
 
-## 59 — The Scanner Glass Bed
+## 58 — The Scanner Glass Bed
 Angle: A flat glass panel held photos and documents face-down so a light bar could digitize them.
 
-## 60 — The 3D Glasses With Red And Blue Lenses
+## 59 — The 3D Glasses With Red And Blue Lenses
 Angle: Two colored lenses split a picture so each eye saw a slightly different view and depth appeared.
 
-## 61 — The Computer Lab Chairs
+## 60 — The Computer Lab Chairs
 Angle: Adjustable stools lined up in rows before a wall of beige machines and glowing monitors.
 
-## 62 — The Telephone Answering Cord
+## 61 — The Telephone Answering Cord
 Angle: A coiled cable stretched from handset to base, tangling and stretching with every call.
 
-## 63 — The Floppy Disk Write-Protect Tab
+## 62 — The Floppy Disk Write-Protect Tab
 Angle: A tiny plastic slider could stop a disk from being overwritten when a file mattered too much to lose.
 
-## 64 — The Dial-Up Modem Speaker
-Angle: A little speaker let you hear the whole screeching handshake before the internet finally connected.
-
-## 65 — The CRT Degauss Button
+## 63 — The CRT Degauss Button
 Angle: A button on old monitors cleared color blotches with a loud thunk and a wobble of the screen.
 
-## 66 — The Game Cartridge Contact Pins
+## 64 — The Game Cartridge Contact Pins
 Angle: Gold contacts on the bottom of a cartridge carried the game, and a quick blow could fix a glitchy start.
 
-## 67 — The VHS Tracking Knob
+## 65 — The VHS Tracking Knob
 Angle: A dial on the player could chase away the snowy stripes rolling through a worn rented tape.
 
-## 68 — The PalmPilot Stylus
+## 66 — The PalmPilot Stylus
 Angle: A slim plastic pen tapped tiny icons on a grayscale screen and tucked neatly into the case.
 
-## 69 — The CD-R Write-Once Disc
+## 67 — The CD-R Write-Once Disc
 Angle: A blank disc you could burn a mix onto once, then never change a single track again.
 
-## 70 — The Ethernet Crossover Cable
+## 68 — The Ethernet Crossover Cable
 Angle: A special cable with swapped wires let two computers talk directly without a hub between them.
 
-## 71 — The Telephone Line Splitter
+## 69 — The Telephone Line Splitter
 Angle: A cheap adapter let the phone and the modem share one wall jack without cutting the other off.
 
-## 72 — The CRT Screen Burn-In
+## 70 — The CRT Screen Burn-In
 Angle: Leave a static screen on too long and its ghost stayed burned into the glass forever.
 
-## 73 — The Keyboard Keycap
+## 71 — The Keyboard Keycap
 Angle: A single square cap could be pried off and swapped when the letter on top finally wore away.
 
-## 74 — The DIP Switch
+## 72 — The DIP Switch
 Angle: A row of tiny switches on a circuit board set hardware options before software could do it for you.
 
-## 75 — The TRS-80 Model I
+## 73 — The TRS-80 Model I
 Angle: A beige desktop kit that let a household run programs and type on a separate monitor.
 
-## 76 — The Commodore 64 Keyboard
+## 74 — The Commodore 64 Keyboard
 Angle: A full-travel keyboard from the best-selling home computer of all time.
 
-## 77 — The Atari 2600 Joystick
+## 75 — The Atari 2600 Joystick
 Angle: A chunky trigger controller let players fight, race, and blast in the living room.
 
-## 78 — The IBM PC-5150 Tracker
+## 76 — The IBM PC-5150 Tracker
 Angle: A beige desktop that could run spreadsheets and type documents beside a monitor.
 
-## 79 — The Seiko Quizzler
+## 77 — The Seiko Quizzler
 Angle: A calculator wristwatch that could store data and solve simple sums.
 
-## 80 — The Casio Databank Watch
+## 78 — The Casio Databank Watch
 Angle: A timepiece that remembered phone numbers and could beep when time matched.
 
-## 81 — The Handheld Bar Code Scanner
+## 79 — The Handheld Bar Code Scanner
 Angle: A pen-shaped reader swept across a stripe and beeped the item price.
 
-## 82 — The Laser Printer
+## 80 — The Laser Printer
 Angle: A desk machine fused toner onto paper with a focused light beam.
 
-## 83 — The 5.25-Inch Floppy Disk
+## 81 — The 5.25-Inch Floppy Disk
 Angle: A flexible square shell carried data that fit on a pocket clipboard.
 
-## 84 — The 3.5-Inch Floppy Disk
+## 82 — The 3.5-Inch Floppy Disk
 Angle: A rigid square slug held more files than its thicker cousin.
 
-## 85 — The AlphaSmart KeyBooster
+## 83 — The AlphaSmart KeyBooster
 Angle: A slim portable keyboard docked on a laptop to speed up typing anywhere.
 
-## 86 — The CD-ROM Drive
+## 84 — The CD-ROM Drive
 Angle: A tray that spun a shiny disc fast enough to read a whole encyclopedia in seconds.
 
-## 87 — The DVD Player
+## 85 — The DVD Player
 Angle: A living-room box that fit an entire movie on a disc the size of a floppy's bigger sibling.
 
-## 88 — The VCR
+## 86 — The VCR
 Angle: A tape counter and a remote that programmed recording from across the room.
 
-## 89 — The Dial-Up Modem
+## 87 — The Dial-Up Modem
 Angle: A loud handshake that tied up the phone line to reach the internet at 56 kilobits.
 
-## 90 — The Public Phone Booth
+## 88 — The Public Phone Booth
 Angle: A payphone, a rotary dial, and a few coins for a call to anyone.
 
-## 91 — The Slide Projector
+## 89 — The Slide Projector
 Angle: A carousel of 35mm slides and a beam that threw them onto a wall.
 
-## 92 — The Pocket Calculator
+## 90 — The Pocket Calculator
 Angle: A solar-backed calculator that added and multiplied in a case that fit a palm.
 
-## 93 — The Digital Watch
+## 91 — The Digital Watch
 Angle: A LED face that glowed in the dark and told time with exact segments.
 
-## 94 — The Game Boy
+## 92 — The Game Boy
 Angle: A grey brick with a dot-matrix screen that fit in a shirt pocket.
 
-## 95 — The Nokia Brick Phone
+## 93 — The Nokia Brick Phone
 Angle: A monochrome screen and a numeric keypad that fit a jeans pocket and lasted days.
 
-## 96 — The Zip Drive
-Angle: A small cartridge that held tens of megabytes and slid into a drive to move files between computers.
-
-## 97 — The Trackball
+## 94 — The Trackball
 Angle: A stationary ball you rolled with your thumb to move a cursor without moving a mouse.
 
-## 98 — The CD-ROM Spiral
+## 95 — The CD-ROM Spiral
 Angle: A spiral track of data pressed into a disc that a drive spun to read, like a record for files.
 
-## 99 — The PCMCIA Card
+## 96 — The PCMCIA Card
 Angle: a credit-size card slot that let a laptop add networking, storage, or other functions on demand.
 
-## 100 — The 3.5-inch Floppy
-Angle: a rigid square disk that held a few megabytes and was the standard way to move files and boot older machines.
-
-## 101 — The Serial Mouse
+## 97 — The Serial Mouse
 Angle: a mouse that connected through a serial port and helped bring point-and-click to ordinary PCs.
 
-## 102 — The Dot-Matrix Printer Ribbon
-Angle: an inked ribbon struck by a row of pins to form characters with a woven, textured look.
-
-## 103 — The Cat-5 Ethernet Cable
-Angle: a twisted-pair cable that wired computers together into a local network for sharing files and going online.
-
-## 104 — The IR Infrared Remote
-Angle: a handheld remote that sent invisible light signals to change channels or control a device across the room.
-
-## 105 — The Memory Stick
+## 98 — The Memory Stick
 Angle: a tiny flash card you could plug into a port to carry your photos and files anywhere.
 
-## 106 — The USB Flash Drive
-Angle: a small thumb drive that plugged into a port and held your documents and music without a disk.
-
-## 107 — The Pixelated LCD Game
+## 99 — The Pixelated LCD Game
 Angle: a small handheld with a pixel screen that turned simple challenges into a pocket game craze.
 
-## 108 — The Dial-Up Sound Card
+## 100 — The Dial-Up Sound Card
 Angle: a card that let a PC play stereo sound and synthesize music through its internal synthesizer.
