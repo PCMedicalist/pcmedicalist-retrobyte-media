@@ -46,6 +46,7 @@
     "The Ethernet Crossover Cable",
     "The Fax Machine",
     "The Film Scanner",
+    "The Floppy Disk Save Icon",
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
     "The Game Cartridge Contact Pins",
@@ -87,7 +88,6 @@
     "The USB Flash Drive",
     "The VCR",
     "The VGA Cable",
-    "The VHS Tape",
     "The VHS Tracking Knob",
     "The Video Game Arcade Stick",
     "The Windows 95 Start Menu",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Rotary Dial Telephone",
+    "title": "The Floppy Disk Save Icon",
     "slot": 0,
-    "file": "disc_video_2026-12-14T075642Z-d0-the-rotary-dial-telephone.mp4",
-    "ts": "2026-12-14T07:57:31.085431Z"
+    "file": "disc_video_2026-12-14T075958Z-d0-the-floppy-disk-save-icon.mp4",
+    "ts": "2026-12-14T08:00:47.938524Z"
   }
 }
