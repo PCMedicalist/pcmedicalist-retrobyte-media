@@ -17,6 +17,7 @@
     "The CRT Screen Burn-In",
     "The Camcorder",
     "The Casio Databank Watch",
+    "The Cassette Single",
     "The Cassette Tape",
     "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
@@ -26,7 +27,6 @@
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
     "The Computer Microphone Port",
-    "The Computer Password Notebook",
     "The Computer Screensaver",
     "The Computer Startup Beep",
     "The Computer Tower Power Switch",
@@ -94,9 +94,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Microphone",
+    "title": "The Cassette Single",
     "slot": 0,
-    "file": "disc_video_2026-12-14T082953Z-d0-the-computer-microphone.mp4",
-    "ts": "2026-12-14T08:30:43.875668Z"
+    "file": "disc_video_2026-12-14T083404Z-d0-the-cassette-single.mp4",
+    "ts": "2026-12-14T08:34:53.958659Z"
   }
 }
