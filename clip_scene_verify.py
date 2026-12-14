@@ -61,6 +61,12 @@ def _subject_labels(subject: str) -> list[str]:
         positives = ["a computer or computer component", "a computer on a desk"]
     elif any(t in k for t in ("projector", "slide", "camera", "polaroid")):
         positives = ["a camera or projector device", "a projector or camera"]
+    elif any(t in k for t in ("trackball", "zip drive", "pcmcia", "ethernet",
+                              "infrared", "memory stick", "flash drive",
+                              "sound card", "mouse", "keyboard", "modem",
+                              "floppy", "disk", "dial-up")):
+        positives = ["a computer peripheral or storage device",
+                    "a retro computer device on a desk"]
     elif any(t in k for t in ("watch",)):
         positives = ["a wristwatch or pocket calculator", "a nightstand with a table lamp"]
     elif any(t in k for t in ("answering",)):
