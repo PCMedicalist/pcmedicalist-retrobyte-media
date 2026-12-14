@@ -20,11 +20,11 @@
     "The Casio Databank Watch",
     "The Cassette Single",
     "The Cassette Tape",
+    "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
     "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
-    "The Computer Lab Mouse Ball",
     "The Computer Microphone",
     "The Computer Microphone Port",
     "The Computer Password Notebook",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The PDA",
+    "title": "The Cathode Ray Tube",
     "slot": 0,
-    "file": "disc_video_2026-12-14T081325Z-d0-the-pda.mp4",
-    "ts": "2026-12-14T08:14:13.250925Z"
+    "file": "disc_video_2026-12-14T081639Z-d0-the-cathode-ray-tube.mp4",
+    "ts": "2026-12-14T08:17:29.295799Z"
   }
 }
