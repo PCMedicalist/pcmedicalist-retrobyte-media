@@ -20,8 +20,8 @@ ok() { echo "[HEAL] $*"; }
 # ---- 0. ready-file present? -------------------------------------------------
 READY="$REPO_DIR/_discovery_ready.json"
 if [ ! -f "$READY" ]; then
-  OWNER_ALERT "No _discovery_ready.json — host build did not stage a video. Skip cycle."
-  exit 1
+  OWNER_ALERT "No _discovery_ready.json — host build did not stage a video. Skip cycle (exit 0, not an error)."
+  exit 0
 fi
 VIDEO_NAME=$(python3 -c "import json;print(json.load(open('$READY')).get('video_name',''))")
 SUBJECT=$(python3 -c "import json;print(json.load(open('$READY')).get('subject',''))")
