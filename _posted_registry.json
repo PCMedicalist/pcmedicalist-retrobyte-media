@@ -27,7 +27,6 @@
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
-    "The Computer Microphone Port",
     "The Computer Password Notebook",
     "The Computer Screensaver",
     "The Computer Startup Beep",
@@ -45,6 +44,7 @@
     "The Electronic Dictionary",
     "The Ethernet Crossover Cable",
     "The Fax Machine",
+    "The Film Scanner",
     "The Floppy Disk Save Icon",
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Digital Voice Recorder",
+    "title": "The Film Scanner",
     "slot": 0,
-    "file": "disc_video_2026-12-14T073245Z-d0-the-digital-voice-recorder.mp4",
-    "ts": "2026-12-14T07:33:34.574295Z"
+    "file": "disc_video_2026-12-14T073612Z-d0-the-film-scanner.mp4",
+    "ts": "2026-12-14T07:37:02.306234Z"
   }
 }
