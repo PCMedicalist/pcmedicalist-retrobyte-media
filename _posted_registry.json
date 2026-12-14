@@ -46,7 +46,6 @@
     "The Ethernet Crossover Cable",
     "The Fax Machine",
     "The Film Scanner",
-    "The Floppy Disk Save Icon",
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
     "The Game Cartridge Contact Pins",
@@ -72,6 +71,7 @@
     "The Portable DVD Player",
     "The Public Phone Booth",
     "The Radio Cassette Player",
+    "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
     "The Seiko Quizzler",
     "The Shareware Registration Card",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Game Strategy Guide",
+    "title": "The Rotary Dial Telephone",
     "slot": 0,
-    "file": "disc_video_2026-12-14T075325Z-d0-the-computer-game-strategy-guide.mp4",
-    "ts": "2026-12-14T07:54:15.528845Z"
+    "file": "disc_video_2026-12-14T075642Z-d0-the-rotary-dial-telephone.mp4",
+    "ts": "2026-12-14T07:57:31.085431Z"
   }
 }
