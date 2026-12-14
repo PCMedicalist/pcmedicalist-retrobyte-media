@@ -48,11 +48,11 @@
     "The Floppy Disk Write-Protect Tab",
     "The Game Boy",
     "The Game Cartridge Contact Pins",
+    "The Handheld Bar Code Scanner",
     "The Handheld GPS Receiver",
     "The IBM PC-5150 Tracker",
     "The Infrared TV Remote",
     "The Keyboard Keycap",
-    "The Laser Printer",
     "The LaserDisc",
     "The MiniDisc",
     "The Modem Handshake",
@@ -93,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Seiko Quizzler",
+    "title": "The Handheld Bar Code Scanner",
     "slot": 0,
-    "file": "disc_video_2026-12-14T085442Z-d0-the-seiko-quizzler.mp4",
-    "ts": "2026-12-14T08:55:30.027676Z"
+    "file": "disc_video_2026-12-14T085756Z-d0-the-handheld-bar-code-scanner.mp4",
+    "ts": "2026-12-14T08:58:44.327464Z"
   }
 }
