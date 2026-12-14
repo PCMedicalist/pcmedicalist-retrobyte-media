@@ -303,3 +303,55 @@ Angle: a small handheld with a pixel screen that turned simple challenges into a
 
 ## 100 — The Dial-Up Sound Card
 Angle: a card that let a PC play stereo sound and synthesize music through its internal synthesizer.
+
+
+## 101 — The Beeper
+Angle: a pocket beeper that brushed you with a numbered message before phones were everywhere.
+
+## 102 — The Walkman
+Angle: a personal cassette player that put a private concert in your ears on the move.
+
+## 103 — The Tamagotchi
+Angle: a pocket egg you fed and cleaned to keep a tiny digital pet alive.
+
+## 104 — The Compact Disc
+Angle: a shiny disc that replaced cassettes with clear digital audio you could skip on demand.
+
+## 105 — The Disposable Camera
+Angle: a one-shot film camera you clicked, dropped, and waited to develop.
+
+## 106 — The Digital Alarm Clock
+Angle: a bedside clock with a glowing alarm you slapped silent every morning.
+
+## 107 — The Rabbit-Ear Antenna
+Angle: the twin aerials you angled to catch a fuzzy picture from the television.
+
+## 108 — The SCSI Scanner
+Angle: a wide internal interface that wired scanners and drives together on an old PC.
+
+## 109 — The Computer Speakers
+Angle: a pair of boxy desktop speakers that filled a room with game and CD sound.
+
+## 110 — The Computer Tower
+Angle: the beige box on your desk that held the whole machine and hummed while it worked.
+
+## 111 — The CRT Television
+Angle: a deep, heavy television screen with a curved glass face and a remote you pointed.
+
+## 112 — The Ethernet Hub
+Angle: a small box that joined several computers on one shared network cable.
+
+## 113 — The Floppy Disk
+Angle: a square magnetic disk you slipped into a drive to carry a file from one PC to another.
+
+## 114 — The Polaroid Camera
+Angle: a camera that slid a instant photo out of the front and you watched it appear.
+
+## 115 — The Old Computer Joystick
+Angle: a game stick you pushed and twisted to steer a character through an arcade world.
+
+## 116 — The AlphaSmart Booster
+Angle: a small word processor keyboard that sat on top of a laptop and saved your words on the go.
+
+## 117 — The Answering Machine Outgoing Message
+Angle: the greeting you recorded so callers knew who they were catching and when to leave a message.

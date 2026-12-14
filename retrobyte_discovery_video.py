@@ -316,14 +316,27 @@ def next_episode(slot: int, force: str | None = None, persist: bool = True, allo
         if pending_idx is not None and pending not in posted:
             idx = pending_idx
         else:
-            # Walk forward without wrapping into a recycled cycle.
+            # Walk forward without wrapping into a recycled cycle, skipping
+            # topics that have NO cached subject image (they would render
+            # environment_only / setting-only, which the integrity guard refuses
+            # to publish). Pick the next unseen topic that has a real subject.
+            def _has_image(title: str) -> bool:
+                try:
+                    return fetch_artifact(title) is not None
+                except Exception:
+                    return False
             for step in range(1, n + 1):
                 cand = (last + step) % n
-                if _topic_key(eps[cand][0]) not in posted:
-                    idx = cand
-                    break
+                if _topic_key(eps[cand][0]) in posted:
+                    continue
+                if not _has_image(eps[cand][0]):
+                    continue  # no subject image -> would be environment_only; skip
+                if _topic_key(eps[cand][0]) in GUARD_EXCLUDE:
+                    continue  # known guard failures; skip until a good render exists
+                idx = cand
+                break
             else:
-                raise RuntimeError("No unseen topics remain; add new topics to the fresh catalog.")
+                raise RuntimeError("No unseen topics with a subject image remain; add topics (with cached subjects) to the fresh catalog.")
     title, slug = eps[idx]
     if persist:
         STATE_FILE.write_text(json.dumps({"last_index": idx, "episode": title,
@@ -332,7 +345,17 @@ def next_episode(slot: int, force: str | None = None, persist: bool = True, allo
 
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "retrobyte:3b"
+# Subjects that the integrity guard has repeatedly refused (renders that stay
+# environment_only or desk-dominated despite having a cached image). Skipped on
+# auto-pick so the daily loop doesn't generate-and-fail them in a loop; add a
+# topic back once a reliable render exists. Forced renders still work.
+GUARD_EXCLUDE = {
+    "audio mixing board",
+    "computer lab chairs",
+}
+
+
+OLLAMA_URL = "http://localhost:11434/api/generate"
 
 _FACT_ANCHORS = {
     "THE DOT-MATRIX PRINTER": (
