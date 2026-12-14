@@ -256,6 +256,11 @@ SUBJECT_ALIASES = {
     # pointing-device subject composites instead of rendering environment_only
     # (which the sweep found was a setting-only frame).
     "the trackball": "the trackpoint keyboard nub",
+    # "The VCR" had no catalog key and no cached VCR image; pin it to the CRT
+    # television (the closest cached video-playback device) so the subject
+    # composites instead of rendering environment_only (which the sweep found
+    # was a setting-only frame the strict object guard then refused).
+    "the vcr": "the crt television",
 }
 
 
