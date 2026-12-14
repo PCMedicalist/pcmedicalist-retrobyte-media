@@ -42,7 +42,6 @@
     "The Digital Watch",
     "The Dot Matrix Fanfold Paper",
     "The Dot Matrix Printer",
-    "The Electronic Dictionary",
     "The Ethernet Crossover Cable",
     "The Fax Machine",
     "The Film Scanner",
@@ -51,6 +50,7 @@
     "The Game Boy",
     "The Game Cartridge Contact Pins",
     "The Handheld Bar Code Scanner",
+    "The Handheld GPS Receiver",
     "The IBM PC-5150 Tracker",
     "The Infrared TV Remote",
     "The Keyboard Keycap",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The USB Flash Drive",
+    "title": "The Handheld GPS Receiver",
     "slot": 0,
-    "file": "disc_video_2026-12-14T074306Z-d0-the-usb-flash-drive.mp4",
-    "ts": "2026-12-14T07:43:56.443653Z"
+    "file": "disc_video_2026-12-14T074632Z-d0-the-handheld-gps-receiver.mp4",
+    "ts": "2026-12-14T07:47:23.868906Z"
   }
 }
