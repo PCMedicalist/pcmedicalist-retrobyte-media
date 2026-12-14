@@ -84,6 +84,7 @@
     "The Telephone Answering Cord",
     "The Telephone Line Splitter",
     "The Television Channel Knob",
+    "The Trackball",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
     "The VCR",
@@ -96,9 +97,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Nokia Brick Phone",
+    "title": "The Trackball",
     "slot": 0,
-    "file": "disc_video_2026-12-13T122531Z-d0-the-nokia-brick-phone.mp4",
-    "ts": "2026-12-13T12:26:14.574954Z"
+    "file": "disc_video_2026-12-14T042120Z-d0-the-trackball.mp4",
+    "ts": "2026-12-14T04:22:08.829907Z"
   }
 }
