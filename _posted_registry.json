@@ -80,6 +80,7 @@
     "The Telephone Answering Cord",
     "The Telephone Line Splitter",
     "The Television Channel Knob",
+    "The Trackball",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
     "The VGA Cable",
@@ -91,9 +92,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Public Phone Booth",
+    "title": "The Trackball",
     "slot": 0,
-    "file": "disc_video_2026-12-14T090615Z-d0-the-public-phone-booth.mp4",
-    "ts": "2026-12-14T09:07:02.238486Z"
+    "file": "disc_video_2026-12-14T090936Z-d0-the-trackball.mp4",
+    "ts": "2026-12-14T09:10:24.878353Z"
   }
 }
