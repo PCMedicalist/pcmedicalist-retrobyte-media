@@ -26,7 +26,6 @@
     "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
-    "The Computer Microphone",
     "The Computer Microphone Port",
     "The Computer Password Notebook",
     "The Computer Screensaver",
@@ -68,6 +67,7 @@
     "The Parallel Port",
     "The PlayStation Memory Card",
     "The Pocket Calculator",
+    "The Portable CD Player",
     "The Portable DVD Player",
     "The Public Phone Booth",
     "The Radio Cassette Player",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Zip Drive",
+    "title": "The Portable CD Player",
     "slot": 0,
-    "file": "disc_video_2026-12-14T082318Z-d0-the-zip-drive.mp4",
-    "ts": "2026-12-14T08:24:08.654332Z"
+    "file": "disc_video_2026-12-14T082638Z-d0-the-portable-cd-player.mp4",
+    "ts": "2026-12-14T08:27:27.879069Z"
   }
 }
