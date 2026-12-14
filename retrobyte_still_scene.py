@@ -136,6 +136,13 @@ def scene_prompt(subject: str = "") -> str:
     # NOT match the phone-kiosk rule. Each entry is (phrase-in-subject, env key).
     rules = [
         ("answering machine", "answering machine"),
+        # Abstract subjects whose generic computer/printer env renders a desk
+        # and loses the object to the guard: give them a clean surface/bench.
+        ("computer game demo disc", "disk"),
+        ("game demo disc", "disk"),
+        ("demo disc", "disk"),
+        ("computer lab chairs", "disk"),
+        ("laser printer", "printer"),
         ("microphone", "computer microphone"),
         ("computer lab chairs", "computer"),
         ("phone booth", "phone"),
@@ -194,6 +201,13 @@ def expected_environment_key(subject: str) -> str | None:
     key = (subject or "").casefold()
     rules = [
         ("answering machine", "answering machine"),
+        # Abstract subjects whose generic computer/printer env renders a desk
+        # and loses the object to the guard: give them a clean surface/bench.
+        ("computer game demo disc", "disk"),
+        ("game demo disc", "disk"),
+        ("demo disc", "disk"),
+        ("computer lab chairs", "disk"),
+        ("laser printer", "printer"),
         ("microphone", "computer microphone"),
         ("computer lab chairs", "computer"),
         ("phone booth", "phone"), ("payphone", "phone"),
