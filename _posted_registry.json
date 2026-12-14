@@ -23,6 +23,7 @@
     "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
+    "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
@@ -71,7 +72,6 @@
     "The Portable DVD Player",
     "The Public Phone Booth",
     "The Radio Cassette Player",
-    "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
     "The Seiko Quizzler",
     "The Shareware Registration Card",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Electronic Dictionary",
+    "title": "The Computer Game Strategy Guide",
     "slot": 0,
-    "file": "disc_video_2026-12-14T075001Z-d0-the-electronic-dictionary.mp4",
-    "ts": "2026-12-14T07:50:50.417374Z"
+    "file": "disc_video_2026-12-14T075325Z-d0-the-computer-game-strategy-guide.mp4",
+    "ts": "2026-12-14T07:54:15.528845Z"
   }
 }
