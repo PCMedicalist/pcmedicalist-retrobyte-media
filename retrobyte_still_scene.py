@@ -91,7 +91,15 @@ _ENVIRONMENTS = {
                  "and atmospheric, no people",
     "watch": "a dim 1980s nightstand with a dark wooden surface and a warm amber "
                   "practical, empty and atmospheric, no people",
-    "printer": "a dim 1980s office corner with warm amber light and dark carpet, "
+    "trackball": "a dim 1980s desk corner with a warm amber lamp and dark wood, empty and atmospheric, no people",
+    "zip drive": "a dim 1980s computer closet with a warm amber practical and dark surfaces, empty and atmospheric, no people",
+    "pcmcia": "a dim 1980s study with a desk lamp and dark wood, empty and atmospheric, no people",
+    "ethernet": "a dim 1980s office network room with warm amber light and dark cable runs, empty and atmospheric, no people",
+    "infrared": "a dim 1980s living room with a warm lamp and dark furniture, empty and atmospheric, no people",
+    "memory stick": "a dim 1990s desk with a warm amber lamp and dark wood, empty and atmospheric, no people",
+    "flash drive": "a dim 1990s desk with a warm amber lamp and dark wood, empty and atmospheric, no people",
+    "sound card": "a dim 1980s studio corner with warm amber light and dark acoustic panels, empty and atmospheric, no people",
+"printer": "a dim 1980s office corner with warm amber light and dark carpet, "
               "empty and atmospheric, no people",
     "scanner glass": "a dim 1980s office supply room with warm amber light and "
                     "dark carpet, empty and atmospheric, no people",
@@ -168,7 +176,10 @@ def scene_prompt(subject: str = "") -> str:
         ("tape", "tape"),
         ("vhs", "vhs"),
         ("vcr", "vhs"),
-        ("watch", "watch"),
+        ("trackball", "trackball"), ("zip drive", "zip drive"), ("pcmcia", "pcmcia"),
+        ("ethernet", "ethernet"), ("infrared", "infrared"),
+        ("memory stick", "memory stick"), ("flash drive", "flash drive"),
+        ("sound card", "sound card"), ("watch", "watch"),
     ]
     for phrase, env_key in rules:
         if phrase in key and env_key in _ENVIRONMENTS:
@@ -200,7 +211,10 @@ def expected_environment_key(subject: str) -> str | None:
         ("printer", "printer"), ("keyboard", "keyboard"), ("mouse", "mouse"),
         ("monitor", "monitor"), ("crt", "crt"), ("computer", "computer"),
         ("pager", "pager"), ("camera", "camera"), ("disk", "disk"),
-        ("disk", "disk"), ("tape", "tape"), ("vhs", "vhs"), ("vcr", "vhs"), ("watch", "watch"),
+        ("disk", "disk"), ("tape", "tape"), ("vhs", "vhs"), ("vcr", "vhs"), ("trackball", "trackball"), ("zip drive", "zip drive"), ("pcmcia", "pcmcia"),
+        ("ethernet", "ethernet"), ("infrared", "infrared"),
+        ("memory stick", "memory stick"), ("flash drive", "flash drive"),
+        ("sound card", "sound card"), ("watch", "watch"),
     ]
     for phrase, env_key in rules:
         if phrase in key and env_key in _ENVIRONMENTS:

@@ -288,3 +288,42 @@ Angle: A grey brick with a dot-matrix screen that fit in a shirt pocket.
 
 ## 95 — The Nokia Brick Phone
 Angle: A monochrome screen and a numeric keypad that fit a jeans pocket and lasted days.
+
+## 96 — The Zip Drive
+Angle: A small cartridge that held tens of megabytes and slid into a drive to move files between computers.
+
+## 97 — The Trackball
+Angle: A stationary ball you rolled with your thumb to move a cursor without moving a mouse.
+
+## 98 — The CD-ROM Spiral
+Angle: A spiral track of data pressed into a disc that a drive spun to read, like a record for files.
+
+## 99 — The PCMCIA Card
+Angle: a credit-size card slot that let a laptop add networking, storage, or other functions on demand.
+
+## 100 — The 3.5-inch Floppy
+Angle: a rigid square disk that held a few megabytes and was the standard way to move files and boot older machines.
+
+## 101 — The Serial Mouse
+Angle: a mouse that connected through a serial port and helped bring point-and-click to ordinary PCs.
+
+## 102 — The Dot-Matrix Printer Ribbon
+Angle: an inked ribbon struck by a row of pins to form characters with a woven, textured look.
+
+## 103 — The Cat-5 Ethernet Cable
+Angle: a twisted-pair cable that wired computers together into a local network for sharing files and going online.
+
+## 104 — The IR Infrared Remote
+Angle: a handheld remote that sent invisible light signals to change channels or control a device across the room.
+
+## 105 — The Memory Stick
+Angle: a tiny flash card you could plug into a port to carry your photos and files anywhere.
+
+## 106 — The USB Flash Drive
+Angle: a small thumb drive that plugged into a port and held your documents and music without a disk.
+
+## 107 — The Pixelated LCD Game
+Angle: a small handheld with a pixel screen that turned simple challenges into a pocket game craze.
+
+## 108 — The Dial-Up Sound Card
+Angle: a card that let a PC play stereo sound and synthesize music through its internal synthesizer.
