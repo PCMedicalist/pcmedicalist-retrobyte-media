@@ -23,7 +23,6 @@
     "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
-    "The Computer Game Demo Disc",
     "The Computer Game Strategy Guide",
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
@@ -61,6 +60,7 @@
     "The MiniDisc",
     "The Modem Handshake",
     "The Nokia Brick Phone",
+    "The PC Turbo Button",
     "The PDA",
     "The PS/2 Connector",
     "The PalmPilot",
@@ -96,9 +96,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The CD-ROM Encyclopedia",
+    "title": "The PC Turbo Button",
     "slot": 0,
-    "file": "disc_video_2026-12-14T072130Z-d0-the-cd-rom-encyclopedia.mp4",
-    "ts": "2026-12-14T07:22:21.582398Z"
+    "file": "disc_video_2026-12-14T072459Z-d0-the-pc-turbo-button.mp4",
+    "ts": "2026-12-14T07:25:47.992277Z"
   }
 }
