@@ -94,6 +94,15 @@ def _object_labels(subject: str) -> list[str]:
     verify the object is actually depicted in the frame -- a room-only frame
     must not pass just because the setting is correct."""
     k = (subject or "").casefold()
+    # Specific objects first, so they win over the generic "computer" catch-all.
+    if "chairs" in k or "stools" in k or "seat" in k:
+        return ["a row of office or computer lab chairs", "adjustable chairs and stools"]
+    if "mixing board" in k or "mixing console" in k or "audio board" in k:
+        return ["a sound mixing board with sliders and knobs",
+                "a studio soundboard with faders and dials",
+                "an audio control surface with sliders"]
+    if "laser printer" in k or "laserjet" in k:
+        return ["a laser printer", "an office laser printer machine"]
     if any(t in k for t in ("phone", "rotary", "payphone", "nokia", "brick")):
         return ["a telephone or payphone", "a public phone kiosk"]
     if any(t in k for t in ("game boy", "game console", "console", "playstation", "tamagotchi", "pixelated lcd")):
@@ -149,8 +158,15 @@ def verify_frame(image_path: str, subject: str, desk_threshold: float = 0.30,
         desk_p = sum(p for lbl, p in zip(labels, probs.tolist()) if lbl in _DESK_LABELS)
         setting_p = max((p for lbl, p in zip(labels, probs.tolist())
                         if lbl in _SETTING_LABELS), default=0.0)
-        # Reject desk/office interior when it dominates and nothing else competes.
-        if top_label in _DESK_LABELS and top_p > desk_threshold and top_p >= max(obj_p, setting_p):
+        # Reject a desk/office interior ONLY when it dominates AND the subject
+        # object is NOT present. The old rule rejected any desk-dominant frame
+        # even when the subject was clearly composited (false positives on
+        # legitimately office/printer/lab subjects like a laser printer on a
+        # desk or computer-lab chairs). A genuine desk-behind-subject failure
+        # has a weak/absent object, so requiring low obj_p keeps that rejection
+        # while letting object-present renders through.
+        if (top_label in _DESK_LABELS and top_p > desk_threshold
+                and top_p >= max(obj_p, setting_p) and obj_p < object_floor):
             return False, f"frame shows desk/office interior (top={top_label!r} {top_p:.2f})"
         # Reject when the SUBJECT OBJECT is not depicted (room-only / environment_only).
         if obj_p < object_floor:
