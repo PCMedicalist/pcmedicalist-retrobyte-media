@@ -22,6 +22,7 @@
     "The Cathode Ray Tube",
     "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
+    "The Computer Game Demo Disc",
     "The Computer Game Strategy Guide",
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
@@ -93,9 +94,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The VCR",
+    "title": "The Computer Game Demo Disc",
     "slot": 0,
-    "file": "disc_video_2026-12-14T094447Z-d0-the-vcr.mp4",
-    "ts": "2026-12-14T09:45:34.395936Z"
+    "file": "disc_video_2026-12-14T100016Z-d0-the-computer-game-demo-disc.mp4",
+    "ts": "2026-12-14T10:01:06.845159Z"
   }
 }
