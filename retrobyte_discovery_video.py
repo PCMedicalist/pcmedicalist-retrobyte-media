@@ -246,6 +246,11 @@ SUBJECT_ALIASES = {
     # fallback cannot match "keybooster" to "booster", so the topic silently
     # rendered environment_only. Pin it so it resolves.
     "the alphasmart keybooster": "the alphasmart booster",
+    # "The Digital Watch" topic is the Casio Databank (LCD wristwatch) in the
+    # subject cache; pin it so the subject composites instead of silently
+    # falling back to environment_only (which once produced a bedroom-only
+    # frame that the vision check accepted because it only validated the room).
+    "the digital watch": "the casio databank watch",
 }
 
 
