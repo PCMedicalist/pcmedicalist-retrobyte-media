@@ -67,6 +67,7 @@
     "The Pocket Calculator",
     "The Portable CD Player",
     "The Portable DVD Player",
+    "The Public Phone Booth",
     "The Radio Cassette Player",
     "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
@@ -79,7 +80,6 @@
     "The Telephone Answering Cord",
     "The Telephone Line Splitter",
     "The Television Channel Knob",
-    "The Trackball",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
     "The VGA Cable",
@@ -91,9 +91,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The CD-ROM Drive",
+    "title": "The Public Phone Booth",
     "slot": 0,
-    "file": "disc_video_2026-12-14T090202Z-d0-the-cd-rom-drive.mp4",
-    "ts": "2026-12-14T09:02:53.406173Z"
+    "file": "disc_video_2026-12-14T090615Z-d0-the-public-phone-booth.mp4",
+    "ts": "2026-12-14T09:07:02.238486Z"
   }
 }
