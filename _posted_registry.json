@@ -27,6 +27,7 @@
     "The Computer Lab Chairs",
     "The Computer Lab Mouse Ball",
     "The Computer Microphone",
+    "The Computer Microphone Port",
     "The Computer Password Notebook",
     "The Computer Screensaver",
     "The Computer Startup Beep",
@@ -84,7 +85,6 @@
     "The Television Channel Knob",
     "The Trackball",
     "The Trackpoint Keyboard Nub",
-    "The USB Flash Drive",
     "The VCR",
     "The VGA Cable",
     "The VHS Tape",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Film Scanner",
+    "title": "The Computer Microphone Port",
     "slot": 0,
-    "file": "disc_video_2026-12-14T073612Z-d0-the-film-scanner.mp4",
-    "ts": "2026-12-14T07:37:02.306234Z"
+    "file": "disc_video_2026-12-14T073938Z-d0-the-computer-microphone-port.mp4",
+    "ts": "2026-12-14T07:40:29.979760Z"
   }
 }
