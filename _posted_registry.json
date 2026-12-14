@@ -16,6 +16,7 @@
     "The CD-ROM Encyclopedia",
     "The CRT Degauss Button",
     "The CRT Screen Burn-In",
+    "The Camcorder",
     "The Casio Databank Watch",
     "The Cassette Single",
     "The Cassette Tape",
@@ -60,7 +61,6 @@
     "The Modem Handshake",
     "The Nokia Brick Phone",
     "The PC Turbo Button",
-    "The PDA",
     "The PS/2 Connector",
     "The PalmPilot",
     "The PalmPilot Stylus",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Modem Handshake",
+    "title": "The Camcorder",
     "slot": 0,
-    "file": "disc_video_2026-12-14T080651Z-d0-the-modem-handshake.mp4",
-    "ts": "2026-12-14T08:07:40.267540Z"
+    "file": "disc_video_2026-12-14T081008Z-d0-the-camcorder.mp4",
+    "ts": "2026-12-14T08:10:56.689188Z"
   }
 }
