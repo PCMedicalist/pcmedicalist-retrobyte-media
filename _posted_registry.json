@@ -51,7 +51,6 @@
     "The Game Boy",
     "The Game Cartridge Contact Pins",
     "The Handheld Bar Code Scanner",
-    "The Handheld GPS Receiver",
     "The IBM PC-5150 Tracker",
     "The Infrared TV Remote",
     "The Keyboard Keycap",
@@ -85,6 +84,7 @@
     "The Television Channel Knob",
     "The Trackball",
     "The Trackpoint Keyboard Nub",
+    "The USB Flash Drive",
     "The VCR",
     "The VGA Cable",
     "The VHS Tape",
@@ -95,9 +95,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Microphone Port",
+    "title": "The USB Flash Drive",
     "slot": 0,
-    "file": "disc_video_2026-12-14T073938Z-d0-the-computer-microphone-port.mp4",
-    "ts": "2026-12-14T07:40:29.979760Z"
+    "file": "disc_video_2026-12-14T074306Z-d0-the-usb-flash-drive.mp4",
+    "ts": "2026-12-14T07:43:56.443653Z"
   }
 }
