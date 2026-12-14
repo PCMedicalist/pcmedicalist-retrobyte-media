@@ -13,6 +13,7 @@
     "The CD Burner",
     "The CD-R Write-Once Disc",
     "The CD-ROM Drive",
+    "The CD-ROM Encyclopedia",
     "The CRT Degauss Button",
     "The CRT Screen Burn-In",
     "The Camcorder",
@@ -60,7 +61,6 @@
     "The MiniDisc",
     "The Modem Handshake",
     "The Nokia Brick Phone",
-    "The PC Turbo Button",
     "The PDA",
     "The PS/2 Connector",
     "The PalmPilot",
@@ -96,9 +96,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Digital Watch",
+    "title": "The CD-ROM Encyclopedia",
     "slot": 0,
-    "file": "disc_video_2026-12-14T071614Z-d0-the-digital-watch.mp4",
-    "ts": "2026-12-14T07:17:01.930399Z"
+    "file": "disc_video_2026-12-14T072130Z-d0-the-cd-rom-encyclopedia.mp4",
+    "ts": "2026-12-14T07:22:21.582398Z"
   }
 }
