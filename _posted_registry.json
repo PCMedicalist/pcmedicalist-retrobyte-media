@@ -20,6 +20,7 @@
     "The Cassette Single",
     "The Cassette Tape",
     "The Cathode Ray Tube",
+    "The Commodore 64 Keyboard",
     "The Computer Fan Grill",
     "The Computer Game Strategy Guide",
     "The Computer Lab Mouse Ball",
@@ -71,7 +72,6 @@
     "The Radio Cassette Player",
     "The Rotary Dial Telephone",
     "The Scanner Glass Bed",
-    "The Seiko Quizzler",
     "The Shareware Registration Card",
     "The Slide Projector",
     "The Slide Rule",
@@ -93,9 +93,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The TRS-80 Model I",
+    "title": "The Commodore 64 Keyboard",
     "slot": 0,
-    "file": "disc_video_2026-12-14T084809Z-d0-the-trs-80-model-i.mp4",
-    "ts": "2026-12-14T08:49:00.677438Z"
+    "file": "disc_video_2026-12-14T085126Z-d0-the-commodore-64-keyboard.mp4",
+    "ts": "2026-12-14T08:52:14.937907Z"
   }
 }
