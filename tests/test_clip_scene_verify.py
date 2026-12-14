@@ -65,6 +65,17 @@ class TestVerifyFrame(unittest.TestCase):
         ok, detail = verify_frame(str(frame), "The Digital Watch")
         self.assertTrue(ok, f"expected accept, got: {detail}")
 
+    def test_rejects_subject_missing_bedroom_only(self):
+        """REGRESSION: a Digital Watch rendered as a bedroom-only frame (no
+        watch in image) must be REJECTED. The old verifier passed it because
+        it only checked the room, not the subject."""
+        frame = self._frame("digital_watch_bedroom_only.png")
+        if frame is None:
+            self.skipTest("no digital-watch-bedroom fixture available")
+        ok, detail = verify_frame(str(frame), "The Digital Watch")
+        self.assertFalse(ok, f"expected rejection of subject-missing frame, got: {detail}")
+        self.assertIn("not depicted", detail)
+
     def test_fails_closed_on_missing_file(self):
         ok, detail = verify_frame("/nonexistent/frame.png", "The Game Boy")
         self.assertFalse(ok)
