@@ -251,6 +251,11 @@ SUBJECT_ALIASES = {
     # falling back to environment_only (which once produced a bedroom-only
     # frame that the vision check accepted because it only validated the room).
     "the digital watch": "the casio databank watch",
+    # "The Trackball" had no catalog key and the token fallback couldn't match
+    # "trackball" to the cached "trackpoint keyboard nub"; pin it so the
+    # pointing-device subject composites instead of rendering environment_only
+    # (which the sweep found was a setting-only frame).
+    "the trackball": "the trackpoint keyboard nub",
 }
 
 
