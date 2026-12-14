@@ -54,6 +54,7 @@
     "The IBM PC-5150 Tracker",
     "The Infrared TV Remote",
     "The Keyboard Keycap",
+    "The Laser Printer",
     "The LaserDisc",
     "The MiniDisc",
     "The Modem Handshake",
@@ -84,7 +85,6 @@
     "The Trackball",
     "The Trackpoint Keyboard Nub",
     "The USB Flash Drive",
-    "The VCR",
     "The VGA Cable",
     "The VHS Tape",
     "The VHS Tracking Knob",
@@ -94,9 +94,9 @@
   ],
   "cycle": 1,
   "last": {
-    "title": "The Computer Game Demo Disc",
+    "title": "The Laser Printer",
     "slot": 0,
-    "file": "disc_video_2026-12-14T100016Z-d0-the-computer-game-demo-disc.mp4",
-    "ts": "2026-12-14T10:01:06.845159Z"
+    "file": "disc_video_2026-12-14T100437Z-d0-the-laser-printer.mp4",
+    "ts": "2026-12-14T10:05:24.643032Z"
   }
 }
